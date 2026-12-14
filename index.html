@@ -281,6 +281,20 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
  #text .zenith-dm-person{min-height:68px}
 }
 </style>
+<style id="zenith-dm-click-fix">
+#text[data-channel="dm"] .two{grid-template-rows:minmax(0,1fr)!important;overflow:hidden}
+#text[data-channel="dm"] #dmDirectory:not([hidden]){grid-column:1;grid-row:1;position:relative;z-index:2;pointer-events:auto}
+#text[data-channel="dm"] #zenithConversation{grid-column:2;grid-row:1;position:relative;min-height:0;min-width:0;overflow:hidden;display:flex!important;flex-direction:column!important}
+#text[data-channel="dm"] #zenithConversation #messages{display:block!important;flex:1 1 0!important;min-height:0;overflow-y:auto}
+#text[data-channel="dm"] #peopleList button[data-orbit-person]{pointer-events:auto;touch-action:manipulation}
+#text[data-channel="dm"] #peopleList button[data-orbit-person]>*{pointer-events:none}
+@media(max-width:900px){
+ #text[data-channel="dm"] #dmDirectory:not([hidden]),#text[data-channel="dm"] #zenithConversation{grid-column:1;grid-row:1}
+ #text[data-channel="dm"][data-dm-selected="false"] #zenithConversation{display:none!important}
+ #text[data-channel="dm"][data-dm-selected="true"] #dmDirectory{display:none!important}
+ #text[data-channel="dm"][data-dm-selected="true"] #zenithConversation{display:flex!important}
+}
+</style>
 </head>
 <body>
 <div id="authGate" role="region" aria-label="Zenith account sign-in">
@@ -405,7 +419,7 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 <button type="button" id="sidebarBackdrop" class="mobile-sidebar-backdrop" aria-label="Close navigation menu" hidden></button>
 <div class="content" id="content"><div class="stars"></div>
 <header class="topbar"><div class="row topbar-current"><button class="mobilemenu" id="menu" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><strong id="pagetitle"># Chat</strong><span class="hint" id="topbarSubtitle">Talk with approved members</span></div><span class="topbar-online" id="topbarOnline" hidden>● <span id="memberCount">0 online</span></span></header>
-<section class="view" id="updates"><div class="orbit-history"><h2>Update History</h2><p>Release notes and recorded development changes (UTC dates).</p><article><strong>2026-12-14 (ET)</strong> Direct Messages now have a dedicated contact rail, member search, private conversation header, distinct incoming and outgoing bubbles and mobile inbox navigation. Existing message permissions, edit actions, read receipts and unread counts retained.</article><article><strong>2026-12-14 (ET)</strong>
+<section class="view" id="updates"><div class="orbit-history"><h2>Update History</h2><p>Release notes and recorded development changes (UTC dates).</p><article><strong>2026-12-14 (ET)</strong> Fixed DM contact selection, explicit conversation panel positioning and mobile inbox navigation. Contact selection no longer rebuilds the directory before loading the thread.</article><article><strong>2026-12-14 (ET)</strong> Direct Messages now have a dedicated contact rail, member search, private conversation header, distinct incoming and outgoing bubbles and mobile inbox navigation. Existing message permissions, edit actions, read receipts and unread counts retained.</article><article><strong>2026-12-14 (ET)</strong>
 ORBIT+ is now Zenith. Cosmos are now Zenith Points (ZP), with the same balances and game rewards. New Z emblem, wordmark, login branding and app identity; existing accounts and functionality retained.</article><article><strong>2026-12-14 (ET)</strong>
 Station identity redesign: introduced orbital navigation icons, numbered communication and control sections, a new split home hero, an asymmetric launch deck, angular signature panels, and consistent responsive styling. Existing member preferences, features and database logic preserved.</article><article><strong>2026-11-28 (ET)</strong>
 Visual refresh: refined navigation, readable chat, cleaner DM directory, improved announcements and update cards, consistent page corners, mobile spacing and login/approval presentation. Existing features and custom themes retained.</article><article><strong>2026-11-28 (ET)</strong>
@@ -807,9 +821,9 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
  </div>
 </div>
 </section>
-<section class="view active" id="text" data-channel="general"><div class="pane">
+<section class="view active" id="text" data-channel="general" data-dm-selected="false"><div class="pane">
 <div id="accountBox" class="accountbar"><div class="row"><strong id="sessionStatus">Account connected to Zenith</strong><button class="control secondary hide" id="signout">Sign out</button></div><div id="authFields"><div class="row"><input class="field" style="max-width:220px" id="authNickname" maxlength="24" placeholder="Public nickname" aria-label="Public nickname"><input class="field" style="max-width:240px" type="email" id="authEmail" placeholder="School email (e.g. 24jamesh@tesdk12.net)" aria-label="School email address" inputmode="email" autocomplete="email"><input class="field" style="max-width:200px" type="password" id="authPassword" placeholder="Password" aria-label="Account password"></div><div class="row"><button class="control" id="signup">Register</button><button class="control secondary" id="signin">Log in</button></div></div><div id="authStatus" class="channel-note" aria-live="polite">Zenith registration uses @tesdk12.net school email addresses. Use a new password, not your school login password. Your email stays private.</div></div>
-<div class="two"><aside class="zenith-dm-rail" id="dmDirectory" hidden aria-label="Direct message contacts"><header class="zenith-dm-rail-head"><span class="zenith-dm-kicker">ZENITH / PRIVATE CHANNELS</span><div class="zenith-dm-title"><h2>Messages</h2><button id="dmRefreshDirectory" type="button" aria-label="Refresh contacts" title="Refresh contacts">↻</button></div><label class="zenith-dm-search"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="dmSearch" type="search" placeholder="Find a member" aria-label="Find a member" autocomplete="off"></label></header><div id="peopleList" class="zenith-dm-contacts"></div><footer class="zenith-dm-footer">Only approved members · Private conversations</footer></aside><div class="card social-content">
+<div class="two"><aside class="zenith-dm-rail" id="dmDirectory" hidden aria-label="Direct message contacts"><header class="zenith-dm-rail-head"><span class="zenith-dm-kicker">ZENITH / PRIVATE CHANNELS</span><div class="zenith-dm-title"><h2>Messages</h2><button id="dmRefreshDirectory" type="button" aria-label="Refresh contacts" title="Refresh contacts">↻</button></div><label class="zenith-dm-search"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="dmSearch" type="search" placeholder="Find a member" aria-label="Find a member" autocomplete="off"></label></header><div id="peopleList" class="zenith-dm-contacts"></div><footer class="zenith-dm-footer">Only approved members · Private conversations</footer></aside><div class="card social-content" id="zenithConversation">
 <div id="dmConversationBar" hidden><button id="dmBack" type="button" aria-label="Back to all members">← <span>Messages</span></button><button id="dmContactProfile" class="zenith-dm-contact-profile" type="button" aria-label="View member profile"><span id="dmContactAvatar" class="memberAvatar"></span><span class="zenith-dm-contact-copy"><strong id="dmContactName">Member</strong><small id="dmContactStatus">Private conversation</small></span></button><span class="zenith-dm-private">PRIVATE / 1:1</span></div>
 <div id="announcementsFeed" aria-live="polite"></div>
 <div id="announcementsActions"><div class="row" style="justify-content:space-between"><strong>Staff announcements</strong><button class="announce-action" id="announcementNew" type="button">+ New announcement</button></div>
@@ -1249,7 +1263,7 @@ function openSocial(channel,recipientId=null){
  $('text').dataset.dmSelected=String(channel==='dm'&&!!selected);
  $('text').dataset.channel=channel;
  $('dmConversationBar').hidden=channel!=='dm'||!selected;
- if(channel==='dm'&&selected)updateDMContactHeader();
+ if(channel==='dm'&&selected){try{updateDMContactHeader()}catch(e){console.warn('DM profile decoration unavailable',e);$('dmContactName').textContent=memberRoster.find(p=>p.id===selected)?.nickname||'Member';$('dmContactStatus').textContent='Private conversation'}}
  document.querySelectorAll('[data-social]').forEach(b=>b.classList.toggle('active',b.dataset.social===channel));
  const target=memberRoster.find(p=>p.id===selected);
  const label=channel==='dm'?'✉ Direct Messages':channel==='announcements'?'📣 Announcements':'# Chat';
@@ -1269,12 +1283,15 @@ function openSocial(channel,recipientId=null){
  // directly above messages; desktop navigation is unchanged.
  setSidebarOpen(false);
  if(!db||!memberApproved)return;
- if(channel==='dm')renderDirectory();
- if(channel==='announcements')loadAnnouncements();
+ if(channel==='dm'){
+  if(selected){syncDMSelection();loadMessages().catch(e=>{console.warn('DM load failed',e);if(current==='dm'&&selected===recipientId)note('Unable to load this conversation. Select the member again to retry.')});}
+  else renderDirectory();
+ }else if(channel==='announcements')loadAnnouncements();
  else loadMessages();
 }
 $('dmBack').addEventListener('click',()=>openSocial('dm'));
 $('dmSearch').addEventListener('input',renderDirectory);
+$('peopleList').addEventListener('click',event=>{const button=event.target.closest('button[data-orbit-person]');if(!button||!$('peopleList').contains(button))return;event.preventDefault();openSocial('dm',button.dataset.orbitPerson)});
 $('dmRefreshDirectory').addEventListener('click',async()=>{const button=$('dmRefreshDirectory');button.disabled=true;try{await refreshMemberRail()}finally{button.disabled=false}});
 $('dmContactProfile').addEventListener('click',()=>{if(current==='dm'&&selected)window.OrbitSettings?.openMember(selected,onlineNow(selected))});
 document.querySelectorAll('[data-social]').forEach(b=>b.addEventListener('click',()=>openSocial(b.dataset.social)));
@@ -1334,6 +1351,10 @@ function updateDMContactHeader(){
  $('dmContactName').textContent=name;window.OrbitStudio?.decorateName($('dmContactName'),selected);
  $('dmContactStatus').textContent=p?(window.OrbitSettings?.displayText(p,onlineNow(p.id))||(onlineNow(p.id)?'Online':'Offline')):'Private conversation';
 }
+function syncDMSelection(){
+ const pane=$('text');pane.dataset.dmSelected=String(current==='dm'&&!!selected);
+ $('peopleList').querySelectorAll('button[data-orbit-person]').forEach(b=>{const active=b.dataset.orbitPerson===selected;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+}
 function renderDirectory(){
  const list=$('peopleList');
  if(!list||current!=='dm'||!$('text').classList.contains('active'))return;
@@ -1356,13 +1377,13 @@ function renderDirectory(){
    const name=document.createElement('strong');name.className='person-name';name.textContent=p.nickname||'Member';window.OrbitStudio?.decorateName(name,p.id);
    const status=document.createElement('small');status.textContent=window.OrbitSettings?.displayText(p,online)||(online?'Online':'Offline');
    copy.append(name,status);b.append(avatarWrap,copy);unreadBadge(b,orbitUnread['dm:'+p.id]);
-   b.onclick=()=>openSocial('dm',p.id);list.append(b);
+   list.append(b);
   }
  }
  if(!visible.length){const empty=document.createElement('p');empty.className='zenith-dm-no-results';empty.textContent=search?'No members match your search.':'No other approved members yet.';list.append(empty)}
  list.scrollTop=scroll;
  if(active){const replacement=Array.from(list.querySelectorAll('[data-orbit-person]')).find(b=>b.dataset.orbitPerson===active);replacement?.focus({preventScroll:true})}
- if(selected)updateDMContactHeader();else renderMainDMDirectory(targets);
+ if(selected){syncDMSelection();try{updateDMContactHeader()}catch(e){console.warn('DM contact header unavailable',e)}}else renderMainDMDirectory(targets);
 }
 function renderMainDMDirectory(targets){
  if(current!=='dm'||selected||!$('text').classList.contains('active'))return;
