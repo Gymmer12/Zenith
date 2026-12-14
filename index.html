@@ -223,7 +223,65 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 @media(prefers-reduced-motion:reduce){#appLayout .navlink,#home .home-feature-card{transition:none}}
 
 </style>
-<style id="zenith-brand">.gate-logo-lockup .gate-logo{width:min(300px,100%);max-height:86px}.identity .brand.original-mark img{width:min(181px,100%);height:auto;max-height:50px}.orbit-home-hero .home-brandmark .home-studio-logo{border-radius:22%;filter:drop-shadow(0 0 20px #96d9ff44)}#home .orbit-hero-visual .home-brandmark{transform:none;width:55%}.arcade-nav-balance{white-space:normal;overflow-wrap:anywhere}</style></head>
+<style id="zenith-brand">.gate-logo-lockup .gate-logo{width:min(300px,100%);max-height:86px}.identity .brand.original-mark img{width:min(181px,100%);height:auto;max-height:50px}.orbit-home-hero .home-brandmark .home-studio-logo{border-radius:22%;filter:drop-shadow(0 0 20px #96d9ff44)}#home .orbit-hero-visual .home-brandmark{transform:none;width:55%}.arcade-nav-balance{white-space:normal;overflow-wrap:anywhere}</style><style id="zenith-dm-workspace">
+#dmDirectory[hidden]{display:none!important}
+#text:not([data-channel=dm]) .zenith-dm-rail{display:none!important}
+#text[data-channel=dm] .two{display:grid!important;grid-template-columns:minmax(205px,280px) minmax(0,1fr)!important;min-height:0;gap:0}
+#text[data-channel=dm] .two>.card:last-child{display:none!important}
+#text[data-channel=dm] .social-content{min-width:0;min-height:0;height:100%;border:0}
+#text .zenith-dm-rail{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--refresh-surface);border-right:1px solid var(--refresh-line);color:inherit}
+.zenith-dm-rail-head{padding:20px 14px 10px;flex:none}
+.zenith-dm-kicker{font:9px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:var(--refresh-accent)}
+.zenith-dm-title{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:5px 0 13px}
+.zenith-dm-title h2{font-size:23px;letter-spacing:-.045em;margin:0}
+#text .zenith-dm-title button{width:38px;min-height:38px;border:1px solid var(--refresh-line);background:var(--refresh-raised);color:inherit;border-radius:5px 13px;cursor:pointer;font-size:20px}
+.zenith-dm-search{display:flex;align-items:center;gap:8px;background:var(--refresh-bg);border:1px solid var(--refresh-line);border-radius:8px;padding:0 10px;color:var(--refresh-muted)}
+.zenith-dm-search input{min-width:0;width:100%;background:transparent;color:inherit;border:0;padding:11px 0;font:inherit;font-size:16px;outline:none}
+.zenith-dm-search:focus-within{border-color:var(--refresh-accent)}
+.zenith-dm-contacts{flex:1;min-height:0;overflow:auto;padding:0 9px 12px}
+.zenith-dm-contacts h3{font:10px/1.5 ui-monospace,monospace;letter-spacing:.1em;color:var(--refresh-muted);margin:14px 7px 6px}
+#text .zenith-dm-person{display:flex;align-items:center;gap:9px;min-height:63px;width:100%;text-align:left;border:1px solid transparent;border-radius:5px 15px 5px 15px;background:transparent;padding:9px 8px;color:inherit;cursor:pointer;margin:3px 0}
+#text .zenith-dm-person:hover,#text .zenith-dm-person.active{background:var(--refresh-raised);border-color:var(--refresh-line)}
+#text .zenith-dm-person.active{box-shadow:inset 3px 0 var(--refresh-accent)}
+.zenith-dm-avatar-wrap{position:relative;flex:0 0 38px;display:grid;place-items:center}
+#text .zenith-dm-avatar-wrap .memberAvatar,#text #dmContactAvatar{width:38px;height:38px;min-width:38px;min-height:38px;border-radius:50%;object-fit:cover;flex:none}
+#text .zenith-dm-avatar-wrap .member-status-dot{position:absolute;right:-1px;bottom:-1px;margin:0;border:2px solid var(--refresh-surface);width:11px;height:11px}
+.zenith-dm-person-copy,.zenith-dm-contact-copy{display:flex;flex-direction:column;min-width:0;gap:3px;flex:1}
+.zenith-dm-person-copy strong,.zenith-dm-contact-copy strong{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zenith-dm-person-copy small,.zenith-dm-contact-copy small{font-size:11px;color:var(--refresh-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#text .zenith-dm-person .orbit-unread{position:static;flex:none;margin-left:auto}
+.zenith-dm-footer{font-size:10px;color:var(--refresh-muted);padding:12px 14px;border-top:1px solid var(--refresh-line)}
+.zenith-dm-no-results{font-size:12px;padding:10px;color:var(--refresh-muted)}
+#text[data-channel=dm] #dmConversationBar:not([hidden]){display:flex!important;align-items:center;flex-direction:row;gap:10px;min-height:65px;padding:9px 14px}
+#text #dmBack{flex:none;display:none}
+#text .zenith-dm-contact-profile{display:flex;align-items:center;gap:10px;flex:1;min-width:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;padding:3px}
+.zenith-dm-private{font:10px/1.5 ui-monospace,monospace;letter-spacing:.08em;color:var(--refresh-accent);white-space:nowrap}
+#text[data-channel=dm] #messages{padding:16px 0;scrollbar-width:thin}
+#text[data-channel=dm] .msg{display:flex;border:0!important;background:transparent!important;gap:8px;padding:7px clamp(10px,2vw,26px);align-items:flex-end}
+#text[data-channel=dm] .msg.zenith-dm-out{flex-direction:row-reverse}
+#text[data-channel=dm] .zenith-dm-bubble{max-width:min(78%,560px);min-width:0;padding:10px 13px;border:1px solid var(--refresh-line);background:var(--refresh-surface);border-radius:17px 17px 17px 5px}
+#text[data-channel=dm] .zenith-dm-out .zenith-dm-bubble{background:color-mix(in srgb,var(--refresh-accent) 16%,var(--refresh-surface));border-radius:17px 17px 5px 17px;border-color:color-mix(in srgb,var(--refresh-accent) 40%,var(--refresh-line))}
+#text[data-channel=dm] .msgname{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;font-size:12px}
+#text[data-channel=dm] .msgbody{font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+#text[data-channel=dm] .orbit-dm-receipt{text-align:right;font-size:10px}
+#text[data-channel=dm] #dmActions{justify-content:flex-end;background:var(--refresh-surface);border-color:var(--refresh-line);padding:5px 12px}
+#text[data-channel=dm] #dmActions button{font-size:11px;min-height:32px;padding:5px 9px}
+.zenith-dm-empty{height:100%;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;gap:12px;color:inherit}
+.zenith-dm-empty-mark{width:74px;height:74px;display:grid;place-items:center;font-size:38px;font-weight:850;border:1px solid var(--refresh-accent);color:var(--refresh-accent);border-radius:20px 5px;box-shadow:0 0 0 8px color-mix(in srgb,var(--refresh-accent) 8%,transparent)}
+.zenith-dm-empty h2{font-size:23px;margin:6px 0 0}.zenith-dm-empty p{max-width:300px;color:var(--refresh-muted);line-height:1.6;font-size:13px;margin:0}
+@media(max-width:900px){
+ #text[data-channel=dm] .two{grid-template-columns:minmax(0,1fr)!important}
+ #text[data-channel=dm][data-dm-selected=false] .social-content{display:none!important}
+ #text[data-channel=dm][data-dm-selected=true] .zenith-dm-rail{display:none!important}
+ #text[data-channel=dm] #dmBack{display:block;min-width:44px}
+ #text[data-channel=dm] #dmBack span{display:none}
+ #text[data-channel=dm] .zenith-dm-private{display:none}
+ #text[data-channel=dm] .zenith-dm-bubble{max-width:80%}
+ #text .zenith-dm-rail{border-right:0}
+ #text .zenith-dm-person{min-height:68px}
+}
+</style>
+</head>
 <body>
 <div id="authGate" role="region" aria-label="Zenith account sign-in">
   <section class="gate-card">
@@ -331,8 +389,8 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 <div class="navheading"><span aria-hidden="true">02</span> COMMUNICATIONS</div>
 <button class="navlink active" data-social="general" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span> Chat</button>
 <button class="navlink" data-social="announcements" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-5v14L3 14zM7 16l2 5h3l-2-4M19 9l3-2m-3 5h3m-3 3 3 2"/></svg></span> Announcements</button>
-<button class="navlink" id="dmToggle" data-social="dm" aria-expanded="false" aria-controls="dmDirectory" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span> Direct Messages <span class="chevron">▾</span></button>
-<div class="sidebar-dm-list" id="dmDirectory" hidden><div class="sidebar-dm-list-head">Approved members</div><div id="peopleList" role="list"></div></div>
+<button class="navlink" id="dmToggle" data-social="dm" aria-controls="dmDirectory" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span> Direct Messages</button>
+
 <button class="navlink" id="updatesNav" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2M3 12h3M18 12h3"/></svg></span> Update History</button><div class="navheading"><span aria-hidden="true">03</span> ARCADE</div>
 <button class="navlink" id="gamesNav" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h8c3 0 4 2 5 6l1 3c.5 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.5 1-4-2l1-3c1-4 2-6 5-6Z"/><path d="M6 10v5m-2.5-2.5h5m8-1h.1m2 3h.1"/></svg></span> Games <span class="arcade-nav-label">16</span></button>
 <button class="navlink" id="leaderboardNav" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 14v5m-5 1h10"/></svg></span> Leaderboard</button>
@@ -347,7 +405,7 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 <button type="button" id="sidebarBackdrop" class="mobile-sidebar-backdrop" aria-label="Close navigation menu" hidden></button>
 <div class="content" id="content"><div class="stars"></div>
 <header class="topbar"><div class="row topbar-current"><button class="mobilemenu" id="menu" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><strong id="pagetitle"># Chat</strong><span class="hint" id="topbarSubtitle">Talk with approved members</span></div><span class="topbar-online" id="topbarOnline" hidden>● <span id="memberCount">0 online</span></span></header>
-<section class="view" id="updates"><div class="orbit-history"><h2>Update History</h2><p>Release notes and recorded development changes (UTC dates).</p><article><strong>2026-12-14 (ET)</strong>
+<section class="view" id="updates"><div class="orbit-history"><h2>Update History</h2><p>Release notes and recorded development changes (UTC dates).</p><article><strong>2026-12-14 (ET)</strong> Direct Messages now have a dedicated contact rail, member search, private conversation header, distinct incoming and outgoing bubbles and mobile inbox navigation. Existing message permissions, edit actions, read receipts and unread counts retained.</article><article><strong>2026-12-14 (ET)</strong>
 ORBIT+ is now Zenith. Cosmos are now Zenith Points (ZP), with the same balances and game rewards. New Z emblem, wordmark, login branding and app identity; existing accounts and functionality retained.</article><article><strong>2026-12-14 (ET)</strong>
 Station identity redesign: introduced orbital navigation icons, numbered communication and control sections, a new split home hero, an asymmetric launch deck, angular signature panels, and consistent responsive styling. Existing member preferences, features and database logic preserved.</article><article><strong>2026-11-28 (ET)</strong>
 Visual refresh: refined navigation, readable chat, cleaner DM directory, improved announcements and update cards, consistent page corners, mobile spacing and login/approval presentation. Existing features and custom themes retained.</article><article><strong>2026-11-28 (ET)</strong>
@@ -751,8 +809,8 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
 </section>
 <section class="view active" id="text" data-channel="general"><div class="pane">
 <div id="accountBox" class="accountbar"><div class="row"><strong id="sessionStatus">Account connected to Zenith</strong><button class="control secondary hide" id="signout">Sign out</button></div><div id="authFields"><div class="row"><input class="field" style="max-width:220px" id="authNickname" maxlength="24" placeholder="Public nickname" aria-label="Public nickname"><input class="field" style="max-width:240px" type="email" id="authEmail" placeholder="School email (e.g. 24jamesh@tesdk12.net)" aria-label="School email address" inputmode="email" autocomplete="email"><input class="field" style="max-width:200px" type="password" id="authPassword" placeholder="Password" aria-label="Account password"></div><div class="row"><button class="control" id="signup">Register</button><button class="control secondary" id="signin">Log in</button></div></div><div id="authStatus" class="channel-note" aria-live="polite">Zenith registration uses @tesdk12.net school email addresses. Use a new password, not your school login password. Your email stays private.</div></div>
-<div class="two"><div class="card social-content">
-<div id="dmConversationBar" hidden><button id="dmBack" type="button">← All members</button></div>
+<div class="two"><aside class="zenith-dm-rail" id="dmDirectory" hidden aria-label="Direct message contacts"><header class="zenith-dm-rail-head"><span class="zenith-dm-kicker">ZENITH / PRIVATE CHANNELS</span><div class="zenith-dm-title"><h2>Messages</h2><button id="dmRefreshDirectory" type="button" aria-label="Refresh contacts" title="Refresh contacts">↻</button></div><label class="zenith-dm-search"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="dmSearch" type="search" placeholder="Find a member" aria-label="Find a member" autocomplete="off"></label></header><div id="peopleList" class="zenith-dm-contacts"></div><footer class="zenith-dm-footer">Only approved members · Private conversations</footer></aside><div class="card social-content">
+<div id="dmConversationBar" hidden><button id="dmBack" type="button" aria-label="Back to all members">← <span>Messages</span></button><button id="dmContactProfile" class="zenith-dm-contact-profile" type="button" aria-label="View member profile"><span id="dmContactAvatar" class="memberAvatar"></span><span class="zenith-dm-contact-copy"><strong id="dmContactName">Member</strong><small id="dmContactStatus">Private conversation</small></span></button><span class="zenith-dm-private">PRIVATE / 1:1</span></div>
 <div id="announcementsFeed" aria-live="polite"></div>
 <div id="announcementsActions"><div class="row" style="justify-content:space-between"><strong>Staff announcements</strong><button class="announce-action" id="announcementNew" type="button">+ New announcement</button></div>
 <div class="announce-fields" id="announcementEditor" hidden>
@@ -1185,21 +1243,22 @@ function openSocial(channel,recipientId=null){
   $('messages').scrollTop=0;
   note('Loading conversation…');
  }
- if(channel==='dm')dmListOpen=window.matchMedia('(max-width: 650px)').matches?true:(!!recipientId||!wasDm?true:!dmListOpen);
- else dmListOpen=false;
+ dmListOpen=channel==='dm';
  $('dmDirectory').hidden=!dmListOpen;
  $('dmToggle').setAttribute('aria-expanded',String(dmListOpen));
+ $('text').dataset.dmSelected=String(channel==='dm'&&!!selected);
  $('text').dataset.channel=channel;
  $('dmConversationBar').hidden=channel!=='dm'||!selected;
+ if(channel==='dm'&&selected)updateDMContactHeader();
  document.querySelectorAll('[data-social]').forEach(b=>b.classList.toggle('active',b.dataset.social===channel));
  const target=memberRoster.find(p=>p.id===selected);
- const label=channel==='dm'?(target?'✉ '+target.nickname:'✉ Direct Messages'):channel==='announcements'?'📣 Announcements':'# Chat';
+ const label=channel==='dm'?'✉ Direct Messages':channel==='announcements'?'📣 Announcements':'# Chat';
  $('pagetitle').textContent=label;
  $('topbarSubtitle').textContent=channel==='dm'?(target?'Private conversation':'Choose someone to message privately'):channel==='announcements'?'Updates from administrators and moderators':'Talk with approved Zenith members';
  $('topbarOnline').hidden=channel!=='general';
  $('sidebarChannelTitle').textContent=channel==='dm'?'Direct Messages':channel==='announcements'?'Announcements':'Chat';
  $('sidebarChannelText').textContent=channel==='dm'?'Choose a member to start a private chat.':channel==='announcements'?'Only staff can create and edit announcements.':'Everyone approved can read and send messages.';
- $('message').placeholder=channel==='dm'?'Message this person...':'Type a message...';
+ $('message').placeholder=channel==='dm'?(target?'Message '+target.nickname+'…':'Write a private message…'):'Type a message...';
  show('dmActions',channel==='dm'&&!!selected);
  show('composer',channel!=='announcements'&&(channel!=='dm'||!!selected));
  $('announcementsActions').classList.toggle('staff-visible',channel==='announcements'&&isStaff);
@@ -1215,6 +1274,9 @@ function openSocial(channel,recipientId=null){
  else loadMessages();
 }
 $('dmBack').addEventListener('click',()=>openSocial('dm'));
+$('dmSearch').addEventListener('input',renderDirectory);
+$('dmRefreshDirectory').addEventListener('click',async()=>{const button=$('dmRefreshDirectory');button.disabled=true;try{await refreshMemberRail()}finally{button.disabled=false}});
+$('dmContactProfile').addEventListener('click',()=>{if(current==='dm'&&selected)window.OrbitSettings?.openMember(selected,onlineNow(selected))});
 document.querySelectorAll('[data-social]').forEach(b=>b.addEventListener('click',()=>openSocial(b.dataset.social)));
 function note(message){const box=$('messages');box.replaceChildren();let p=document.createElement('p');p.className='social-disabled';p.textContent=message;box.append(p)}
 function renderMsgs(rows,receipt=null){
@@ -1223,8 +1285,9 @@ function renderMsgs(rows,receipt=null){
  if(!rows.length){note(current==='dm'?'No direct messages yet. Say hello!':'No messages yet. Start the conversation.');return}
  rows.forEach(m=>{
   const d=document.createElement('div');d.className='msg';
+  if(current==='dm')d.classList.add(m.sender_id===user?.id?'zenith-dm-out':'zenith-dm-in');
   const avatar=document.createElement('div');avatar.className='bubbleavatar';avatar.textContent=(m.nickname||'P').slice(0,1).toUpperCase();window.OrbitStudio?.decorateAvatar(avatar,m.sender_id,m.nickname);
-  const inner=document.createElement('div');inner.style.minWidth='0';
+  const inner=document.createElement('div');inner.style.minWidth='0';if(current==='dm')inner.className='zenith-dm-bubble';
   const name=document.createElement('div');name.className='msgname';name.textContent=m.nickname||'Member';window.OrbitStudio?.decorateName(name,m.sender_id);
   if(modIds.has(m.sender_id)){const tag=document.createElement('span');tag.className='msgtime';tag.textContent='MODERATOR';name.append(tag)}
   else if(adminApproved&&m.sender_id===user?.id){const tag=document.createElement('span');tag.className='msgtime';tag.textContent='ADMIN';name.append(tag)}
@@ -1262,50 +1325,52 @@ async function touchPresence(){
  const {error:e}=await db.from('orbit_presence').upsert({user_id:user.id},{onConflict:'user_id'});
  if(e)console.warn('Presence update did not succeed',e.message);
 }
+function updateDMContactHeader(){
+ if(current!=='dm'||!selected)return;
+ const p=memberRoster.find(p=>p.id===selected);
+ const name=p?.nickname||'Member',avatar=$('dmContactAvatar');
+ avatar.replaceChildren();avatar.className='memberAvatar';avatar.textContent=name.slice(0,1).toUpperCase();
+ window.OrbitStudio?.decorateAvatar(avatar,selected,name);
+ $('dmContactName').textContent=name;window.OrbitStudio?.decorateName($('dmContactName'),selected);
+ $('dmContactStatus').textContent=p?(window.OrbitSettings?.displayText(p,onlineNow(p.id))||(onlineNow(p.id)?'Online':'Offline')):'Private conversation';
+}
 function renderDirectory(){
  const list=$('peopleList');
- if(!list)return;
+ if(!list||current!=='dm'||!$('text').classList.contains('active'))return;
+ const scroll=list.scrollTop,active=document.activeElement?.closest?.('[data-orbit-person]')?.dataset.orbitPerson;
+ const search=$('dmSearch').value.trim().toLocaleLowerCase();
+ const targets=memberRoster.filter(p=>p.id!==user?.id&&!blocked.has(p.id)).sort((a,b)=>Number(onlineNow(b.id))-Number(onlineNow(a.id))||(a.nickname||'Member').localeCompare(b.nickname||'Member'));
  list.replaceChildren();
- const targets=memberRoster.filter(p=>p.id!==user?.id&&!blocked.has(p.id)).sort((a,b)=>Number(onlineNow(b.id))-Number(onlineNow(a.id))||a.nickname.localeCompare(b.nickname));
- if(current==='dm'&&!selected&&$('text').classList.contains('active'))renderMainDMDirectory(targets);
- if(!targets.length){const p=document.createElement('p');p.className='notice';p.textContent='No other approved members yet.';list.append(p);return}
- targets.forEach(p=>{
-  const b=document.createElement('button');b.type='button';b.className='person'+(selected===p.id?' active':'');
-  const av=document.createElement('span');av.className='memberAvatar';av.textContent=p.nickname.slice(0,1).toUpperCase();window.OrbitStudio?.decorateAvatar(av,p.id,p.nickname);
-  const dot=document.createElement('span');dot.className='member-status-dot '+memberStatusKind(p,onlineNow(p.id));dot.title=window.OrbitSettings?.displayStatus(p,onlineNow(p.id))||'Offline';
-  const label=document.createElement('span');label.className='person-name';label.textContent=p.nickname;window.OrbitStudio?.decorateName(label,p.id);
-  b.append(av,dot,label);b.dataset.orbitPerson=p.id;unreadBadge(b,orbitUnread['dm:'+p.id]);
-  b.onclick=()=>{
-   dmListOpen=true;
-   openSocial('dm',p.id);
-   if(window.matchMedia('(max-width: 650px)').matches)setSidebarOpen(false);
-  };
-  list.append(b);
- });
+ const visible=targets.filter(p=>(p.nickname||'Member').toLocaleLowerCase().includes(search));
+ for(const online of [true,false]){
+  const rows=visible.filter(p=>onlineNow(p.id)===online);
+  if(!rows.length)continue;
+  const heading=document.createElement('h3');heading.textContent=(online?'ONLINE':'OFFLINE')+' / '+rows.length;list.append(heading);
+  for(const p of rows){
+   const b=document.createElement('button');b.type='button';b.className='zenith-dm-person'+(selected===p.id?' active':'');b.dataset.orbitPerson=p.id;
+   if(selected===p.id)b.setAttribute('aria-current','true');
+   const av=document.createElement('span');av.className='memberAvatar';av.textContent=(p.nickname||'M').slice(0,1).toUpperCase();window.OrbitStudio?.decorateAvatar(av,p.id,p.nickname);
+   const dot=document.createElement('span');dot.className='member-status-dot '+memberStatusKind(p,online);
+   const avatarWrap=document.createElement('span');avatarWrap.className='zenith-dm-avatar-wrap';avatarWrap.append(av,dot);
+   const copy=document.createElement('span');copy.className='zenith-dm-person-copy';
+   const name=document.createElement('strong');name.className='person-name';name.textContent=p.nickname||'Member';window.OrbitStudio?.decorateName(name,p.id);
+   const status=document.createElement('small');status.textContent=window.OrbitSettings?.displayText(p,online)||(online?'Online':'Offline');
+   copy.append(name,status);b.append(avatarWrap,copy);unreadBadge(b,orbitUnread['dm:'+p.id]);
+   b.onclick=()=>openSocial('dm',p.id);list.append(b);
+  }
+ }
+ if(!visible.length){const empty=document.createElement('p');empty.className='zenith-dm-no-results';empty.textContent=search?'No members match your search.':'No other approved members yet.';list.append(empty)}
+ list.scrollTop=scroll;
+ if(active){const replacement=Array.from(list.querySelectorAll('[data-orbit-person]')).find(b=>b.dataset.orbitPerson===active);replacement?.focus({preventScroll:true})}
+ if(selected)updateDMContactHeader();else renderMainDMDirectory(targets);
 }
 function renderMainDMDirectory(targets){
  if(current!=='dm'||selected||!$('text').classList.contains('active'))return;
- const box=$('messages'),scroll=box.scrollTop;
- const root=document.createElement('div');root.className='dm-main-directory';
- const head=document.createElement('div');head.className='dm-directory-header';
- const heading=document.createElement('strong');heading.textContent='Choose a member';
- const refresh=document.createElement('button');refresh.id='dmRefreshDirectory';refresh.type='button';refresh.textContent='↻';refresh.setAttribute('aria-label','Refresh members');
- refresh.onclick=async()=>{refresh.disabled=true;try{await refreshMemberRail()}finally{refresh.disabled=false}};
- head.append(heading,refresh);root.append(head);
- for(const online of [true,false]){
-  const people=targets.filter(p=>onlineNow(p.id)===online);
-  const h=document.createElement('h3');h.textContent=(online?'ONLINE':'OFFLINE')+' — '+people.length;root.append(h);
-  if(!people.length){const empty=document.createElement('p');empty.className='notice';empty.textContent=online?'No members online.':'No offline members.';root.append(empty)}
-  for(const p of people){
-   const btn=document.createElement('button');btn.type='button';btn.className='dm-member-row';btn.dataset.orbitPerson=p.id;
-   const av=document.createElement('span');av.className='memberAvatar';av.textContent=(p.nickname||'M').slice(0,1).toUpperCase();window.OrbitStudio?.decorateAvatar(av,p.id,p.nickname);
-   const dot=document.createElement('span');dot.className='member-status-dot '+memberStatusKind(p,online);
-   const name=document.createElement('span');name.className='person-name';name.textContent=p.nickname||'Member';window.OrbitStudio?.decorateName(name,p.id);
-   const status=document.createElement('span');status.className='dm-status';status.textContent=online?'Online':'Offline';
-   btn.append(av,dot,name,status);unreadBadge(btn,orbitUnread['dm:'+p.id]);btn.onclick=()=>openSocial('dm',p.id);root.append(btn);
-  }
- }
- box.replaceChildren(root);box.scrollTop=scroll;
+ const box=$('messages'),root=document.createElement('div');root.className='zenith-dm-empty';
+ const mark=document.createElement('span');mark.className='zenith-dm-empty-mark';mark.textContent='Z';
+ const title=document.createElement('h2');title.textContent='Your private channels';
+ const description=document.createElement('p');description.textContent='Select a member to open a conversation. Your direct messages are visible only to the participants.';
+ root.append(mark,title,description);box.replaceChildren(root);
 }
 function appendRosterGroup(box,label,rows,online){
  const group=document.createElement('h3');group.className='member-group';group.textContent=label+' — '+rows.length;box.append(group);
@@ -1569,7 +1634,7 @@ $('post').onclick=async()=>{
  $('message').value='';$('poststatus').textContent='Sent';updateComposer();
  await loadMessages();
 };
-$('blockUser').onclick=async()=>{if(!db||!selected||!requireUser())return;if(!confirm('Block this user? They will disappear from your directory and won’t be able to send you new messages.'))return;let r=await db.from('blocks').insert({owner_id:user.id,blocked_id:selected});if(r.error)error(r.error);else{selected=null;show('dmActions',false);await refreshMemberRail();await loadMessages()}};
+$('blockUser').onclick=async()=>{if(!db||!selected||!requireUser())return;if(!confirm('Block this user? They will disappear from your directory and won’t be able to send you new messages.'))return;let r=await db.from('blocks').insert({owner_id:user.id,blocked_id:selected});if(r.error)error(r.error);else{openSocial('dm');await refreshMemberRail();await loadMessages()}};
 $('reportUser').onclick=async()=>{if(!db||!selected||!requireUser())return;const reason=prompt('Briefly describe the problem (no private information):');if(!reason||!reason.trim())return;let r=await db.from('reports').insert({reporter_id:user.id,reported_id:selected,reason:reason.slice(0,300)});status(r.error?'Report could not be submitted: '+r.error.message:'Report submitted to the site administrator.')};
 if(db){
   db.auth.onAuthStateChange((event,session)=>{
