@@ -1,24 +1,24 @@
-/* ORBIT + ORIGINAL EXTRA ARCADE CARTRIDGES.
+/* Zenith ORIGINAL EXTRA ARCADE CARTRIDGES.
    Mechanics are independently implemented with Canvas; no third-party ROMs,
    imported game assets, or external network dependencies.
-   Shared game lifecycle and Cosmos rewards are owned by orbit-arcade.js. */
+   Shared game lifecycle and Zenith Points rewards are owned by orbit-arcade.js. */
 (function(){
 'use strict';
 const W=340,H=480,rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const RULES={
- game2048:{name:'2048',instructions:'Use arrows or WASD to slide matching number tiles together. Reach 2048!',conversion:'1% of merge points: 1,000 points = 10 Cosmos.'},
- blockblast:{name:'Block Blast',instructions:'Move the purple shape with arrow keys. Press Space to place it. Clear complete rows and columns.',conversion:'5% of score: 200 points = 10 Cosmos.'},
- breakout:{name:'Block Breaker',instructions:'Use Left/Right to steer the paddle. Keep the ball bouncing and clear all the bricks.',conversion:'10% of score: 100 points = 10 Cosmos.'},
- dino:{name:'Dino Run',instructions:'Press Up, Space or the center arrow to jump over obstacles.',conversion:'5% of distance points: 200 points = 10 Cosmos.'},
- fruitninja:{name:'Fruit Ninja',instructions:'Tap flying fruit to slice it, or aim with arrows and press Space. Avoid missing eight fruit.',conversion:'25% of fruit points: 40 points = 10 Cosmos.'},
- geodash:{name:'Geometry Run',instructions:'Jump over geometric spikes using Up, Space or the center arrow.',conversion:'5% of distance points: 200 points = 10 Cosmos.'},
- girder:{name:'Girder Gorilla',instructions:'Move sideways on girders. Climb the middle ladder with Up. Dodge barrels.',conversion:'50% of climbing points: 20 points = 10 Cosmos.'},
- minesweeper:{name:'Minesweeper',instructions:'Arrow keys move the cursor, Space reveals, F or Down flags. Click cells to reveal.',conversion:'50% of uncovered cells: 20 cells = 10 Cosmos.'},
- pacman:{name:'Maze Chase',instructions:'Navigate with arrow keys and collect stars while avoiding roaming guardians.',conversion:'25% of collected stars: 40 stars = 10 Cosmos.'},
- slither:{name:'Slither',instructions:'Collect glowing stars with your growing trail. Avoid walls and your own tail.',conversion:'50% of collected stars: 20 stars = 10 Cosmos.'},
- slope:{name:'Slope',instructions:'Steer Left/Right to dodge obstacles sliding down the slope.',conversion:'5% of distance points: 200 points = 10 Cosmos.'},
- sudoku:{name:'Sudoku',instructions:'Choose a square with arrows or tap it. Fill the missing numbers with 1–9.',conversion:'50% of correct entries: 20 entries = 10 Cosmos.'},
- wordle:{name:'Word Guess',instructions:'Find the five-letter word in six guesses. Enter letters, Backspace and Enter.',conversion:'100% of puzzle points: 10 points = 10 Cosmos.'}
+ game2048:{name:'2048',instructions:'Use arrows or WASD to slide matching number tiles together. Reach 2048!',conversion:'1% of merge points: 1,000 points = 10 Zenith Points.'},
+ blockblast:{name:'Block Blast',instructions:'Move the purple shape with arrow keys. Press Space to place it. Clear complete rows and columns.',conversion:'5% of score: 200 points = 10 Zenith Points.'},
+ breakout:{name:'Block Breaker',instructions:'Use Left/Right to steer the paddle. Keep the ball bouncing and clear all the bricks.',conversion:'10% of score: 100 points = 10 Zenith Points.'},
+ dino:{name:'Dino Run',instructions:'Press Up, Space or the center arrow to jump over obstacles.',conversion:'5% of distance points: 200 points = 10 Zenith Points.'},
+ fruitninja:{name:'Fruit Ninja',instructions:'Tap flying fruit to slice it, or aim with arrows and press Space. Avoid missing eight fruit.',conversion:'25% of fruit points: 40 points = 10 Zenith Points.'},
+ geodash:{name:'Geometry Run',instructions:'Jump over geometric spikes using Up, Space or the center arrow.',conversion:'5% of distance points: 200 points = 10 Zenith Points.'},
+ girder:{name:'Girder Gorilla',instructions:'Move sideways on girders. Climb the middle ladder with Up. Dodge barrels.',conversion:'50% of climbing points: 20 points = 10 Zenith Points.'},
+ minesweeper:{name:'Minesweeper',instructions:'Arrow keys move the cursor, Space reveals, F or Down flags. Click cells to reveal.',conversion:'50% of uncovered cells: 20 cells = 10 Zenith Points.'},
+ pacman:{name:'Maze Chase',instructions:'Navigate with arrow keys and collect stars while avoiding roaming guardians.',conversion:'25% of collected stars: 40 stars = 10 Zenith Points.'},
+ slither:{name:'Slither',instructions:'Collect glowing stars with your growing trail. Avoid walls and your own tail.',conversion:'50% of collected stars: 20 stars = 10 Zenith Points.'},
+ slope:{name:'Slope',instructions:'Steer Left/Right to dodge obstacles sliding down the slope.',conversion:'5% of distance points: 200 points = 10 Zenith Points.'},
+ sudoku:{name:'Sudoku',instructions:'Choose a square with arrows or tap it. Fill the missing numbers with 1–9.',conversion:'50% of correct entries: 20 entries = 10 Zenith Points.'},
+ wordle:{name:'Word Guess',instructions:'Find the five-letter word in six guesses. Enter letters, Backspace and Enter.',conversion:'100% of puzzle points: 10 points = 10 Zenith Points.'}
 };
 function bg(c,title){
  const g=c.createLinearGradient(0,0,340,480);g.addColorStop(0,'#081a45');g.addColorStop(1,'#0c1134');
