@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071344">
-<link rel="icon" type="image/png" href="/assets/orbit-logo.png">
-<link rel="apple-touch-icon" href="/assets/orbit-logo.png">
+<link rel="icon" type="image/svg+xml" href="assets/zenith-mark.svg">
+<link rel="apple-touch-icon" href="assets/zenith-mark.svg">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ORBIT +">
+<meta name="apple-mobile-web-app-title" content="Zenith">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>ORBIT + | Stay in the Loop</title>
+<title>Zenith | Stay in the Loop</title>
 <style>
 :root{color-scheme:dark;--blue:#06154c;--panel:#0a164a;--line:#2a4389;--bright:#8dafff;--text:#f4f7ff;--muted:#a6b9e9}
 *{box-sizing:border-box}body{margin:0;background:#050d2d;color:var(--text);font:14px "Segoe UI",Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}a{color:#a5bfff}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #8edaff;outline-offset:2px}
@@ -42,7 +42,7 @@
 .dm-main-directory .dm-member-row .memberAvatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 </style>
 <style id="orbit-visual-refresh">
-/* ORBIT+ visual refresh — final presentation layer, no account or game logic. */
+/* Zenith visual refresh — final presentation layer, no account or game logic. */
 :root{--refresh-bg:#080e24;--refresh-surface:#101a35;--refresh-raised:#162344;--refresh-line:#293b61;--refresh-muted:#a9badb;--refresh-accent:#9bbcff;--refresh-radius:14px}
 body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
 #appLayout{--refresh-bg:#080e24;--refresh-surface:#101a35;--refresh-raised:#162344;--refresh-line:#293b61;--refresh-muted:#a9badb;--refresh-accent:#9bbcff}
@@ -223,11 +223,11 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 @media(prefers-reduced-motion:reduce){#appLayout .navlink,#home .home-feature-card{transition:none}}
 
 </style>
-</head>
+<style id="zenith-brand">.gate-logo-lockup .gate-logo{width:min(300px,100%);max-height:86px}.identity .brand.original-mark img{width:min(181px,100%);height:auto;max-height:50px}.orbit-home-hero .home-brandmark .home-studio-logo{border-radius:22%;filter:drop-shadow(0 0 20px #96d9ff44)}#home .orbit-hero-visual .home-brandmark{transform:none;width:55%}.arcade-nav-balance{white-space:normal;overflow-wrap:anywhere}</style></head>
 <body>
-<div id="authGate" role="region" aria-label="ORBIT + account sign-in">
+<div id="authGate" role="region" aria-label="Zenith account sign-in">
   <section class="gate-card">
-    <h1 class="gate-logo-lockup" aria-label="ORBIT +"><img class="gate-logo" src="assets/orbit-logo-wide.png" alt=""><span aria-hidden="true">+</span></h1>
+    <h1 class="gate-logo-lockup" aria-label="Zenith"><img class="gate-logo" src="assets/zenith-wordmark.svg" alt=""></h1>
     <p class="gate-subtitle">STAY IN THE LOOP.</p>
     <div class="gate-switch" role="group" aria-label="Sign in or register">
       <button type="button" id="gateLoginTab" aria-pressed="true">Log in</button>
@@ -251,9 +251,9 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
       </label>
       <label class="gate-field">
         Password
-        <input id="gatePassword" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Your ORBIT + password" required>
+        <input id="gatePassword" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Your Zenith password" required>
       </label>
-      <button class="gate-submit" id="gateSubmit" type="submit">Log in to ORBIT +</button>
+      <button class="gate-submit" id="gateSubmit" type="submit">Log in to Zenith</button>
     </form>
     <p id="gateMessage" class="gate-message" role="status" aria-live="polite">Checking your saved sign-in…</p>
     <p class="gate-privacy">Use a new password—not your school login password. Your first and last name are saved privately to your account; other players only see your chosen nickname. Returning users stay signed in on this device.</p>
@@ -262,17 +262,17 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 
 <div id="banGate" hidden role="region" aria-label="Account suspended">
   <section class="ban-card">
-    <img src="assets/orbit-logo-wide.png" alt="ORBIT +" class="ban-logo">
+    <img src="assets/zenith-wordmark.svg" alt="Zenith" class="ban-logo">
     <h1>Account suspended</h1>
-    <p>Your ORBIT + account has been banned by the administrator. Messaging, announcements, and member lists are no longer accessible.</p>
+    <p>Your Zenith account has been banned by the administrator. Messaging, announcements, and member lists are no longer accessible.</p>
     <p id="banReasonDisplay" class="ban-reason"></p>
     <button id="banLogout" class="control" type="button">Sign out</button>
   </section>
 </div>
 <div id="approvalGate" hidden role="region" aria-label="Account approval waiting room">
 <section class="approval-card">
- <div class="tag">ORBIT + ACCOUNT REVIEW</div><h2 id="approvalHeading">Pending Approval</h2>
- <p id="approvalExplanation">Your signup has been received. You can message the administrator here while your account is checked. The rest of ORBIT + stays locked until approval.</p>
+ <div class="tag">Zenith ACCOUNT REVIEW</div><h2 id="approvalHeading">Pending Approval</h2>
+ <p id="approvalExplanation">Your signup has been received. You can message the administrator here while your account is checked. The rest of Zenith stays locked until approval.</p>
  <div id="approvalNewApplicant" hidden>
   <p>Complete your application. Your full name is only shown to the administrator.</p>
   <div class="approval-row"><input id="applicationFirst" maxlength="40" placeholder="First name" aria-label="First name"><input id="applicationLast" maxlength="40" placeholder="Last name" aria-label="Last name"><input id="applicationNickname" maxlength="24" placeholder="Public nickname" aria-label="Public nickname"></div>
@@ -287,9 +287,9 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
  <p class="approval-status" id="approvalFeedback" role="status" aria-live="polite"></p>
  <div class="approval-row"><button class="approval-btn secondary" id="approvalRefresh">Check approval status</button><button class="approval-btn secondary" id="approvalSignout">Sign out</button></div>
 </section></div>
-<div id="adminPanel" hidden role="region" aria-label="ORBIT + approvals">
+<div id="adminPanel" hidden role="region" aria-label="Zenith approvals">
 <section class="approval-card" style="width:100%;max-width:none;max-height:none">
- <div class="approval-row" style="justify-content:space-between"><h2>ORBIT + Account Approvals</h2><button id="adminClose" class="approval-btn secondary">Close</button></div>
+ <div class="approval-row" style="justify-content:space-between"><h2>Zenith Account Approvals</h2><button id="adminClose" class="approval-btn secondary">Close</button></div>
  <p>Review pending applicants and chat with each person privately. Approve only after you have verified their identity. Names and emails in an application are self-reported.</p>
 <div id="approvalNoticeSummary" role="status" style="margin:12px 0;color:var(--bright)"></div><section class="moderator-console" id="reportConsole"><h3>Member reports <span id="reportCount"></span></h3><p>Review reported concerns. Marking a report reviewed does not ban anyone or delete the report.</p><div id="adminReportList"></div></section><section class="moderator-console" id="moderatorConsole"><h3>Announcement Moderators</h3>
 <p>Only the administrator can assign moderators. Moderators can create and edit announcements, but cannot approve members or appoint other moderators.</p>
@@ -324,7 +324,7 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 </div></div>
 <div class="layout" id="appLayout" hidden inert>
 <aside class="sidebar" id="sidebar">
-<div class="identity"><button class="brand-home-button" type="button" id="orbitLogoHome" title="Go to Home and refresh ORBIT +" aria-label="Return to Home and refresh ORBIT +"><span class="brand original-mark"><img src="assets/orbit-logo-wide.png" alt="Orbit +" /><span class="plus-mark" aria-hidden="true">+</span></span></button></div>
+<div class="identity"><button class="brand-home-button" type="button" id="orbitLogoHome" title="Go to Home and refresh Zenith" aria-label="Return to Home and refresh Zenith"><span class="brand original-mark"><img src="assets/zenith-wordmark.svg" alt="Zenith" /></span></button></div>
 <nav class="sidenav" aria-label="Navigation">
 <div class="navheading"><span aria-hidden="true">01</span> BASE</div>
 <button class="navlink" type="button" id="homeNav"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-35 12 12)"/><circle cx="20" cy="7" r="1.3" fill="currentColor" stroke="none"/></svg></span> Home</button>
@@ -336,18 +336,19 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 <button class="navlink" id="updatesNav" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2M3 12h3M18 12h3"/></svg></span> Update History</button><div class="navheading"><span aria-hidden="true">03</span> ARCADE</div>
 <button class="navlink" id="gamesNav" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h8c3 0 4 2 5 6l1 3c.5 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.5 1-4-2l1-3c1-4 2-6 5-6Z"/><path d="M6 10v5m-2.5-2.5h5m8-1h.1m2 3h.1"/></svg></span> Games <span class="arcade-nav-label">16</span></button>
 <button class="navlink" id="leaderboardNav" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 14v5m-5 1h10"/></svg></span> Leaderboard</button>
-<div class="arcade-nav-balance" id="sidebarCosmos" title="Free game tokens">✦ <span id="sidebarCosmosCount">0</span> Cosmos</div>
+<div class="arcade-nav-balance" id="sidebarCosmos" title="Free game tokens">✦ <span id="sidebarCosmosCount">0</span> Zenith Points</div>
 <div class="navheading"><span aria-hidden="true">04</span> CONTROL</div>
-<button class="navlink" id="studioNav" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/></svg></span> Orbit Studio <span class="free-tag">FREE</span></button>
+<button class="navlink" id="studioNav" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/></svg></span> Zenith Studio <span class="free-tag">FREE</span></button>
 <button class="navlink" id="settingsNav" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#17243d"/><circle cx="16" cy="12" r="2" fill="#17243d"/><circle cx="10" cy="18" r="2" fill="#17243d"/></svg></span> Settings</button>
 <button class="navlink" id="adminButton" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m8 12 3 3 5-6"/></svg></span> Approvals</button>
 </nav>
-<div class="profile"><button type="button" class="avatar orbit-avatar" id="sidebarAvatar" aria-label="Customize your profile in Orbit Studio" title="Customize your profile">O+</button><button id="sidebarProfileButton" class="sidebar-profile-detail" type="button" title="Open your settings"><span class="name" id="profileName">ORBIT + Player</span><span class="status" id="sidebarStatus"><span class="settings-presence-dot online"></span> Online</span></button><button id="sidebarSignout" type="button" title="Sign out of ORBIT +">Sign out</button></div>
+<div class="profile"><button type="button" class="avatar orbit-avatar" id="sidebarAvatar" aria-label="Customize your profile in Zenith Studio" title="Customize your profile">Z</button><button id="sidebarProfileButton" class="sidebar-profile-detail" type="button" title="Open your settings"><span class="name" id="profileName">Zenith Player</span><span class="status" id="sidebarStatus"><span class="settings-presence-dot online"></span> Online</span></button><button id="sidebarSignout" type="button" title="Sign out of Zenith">Sign out</button></div>
 </aside>
 <button type="button" id="sidebarBackdrop" class="mobile-sidebar-backdrop" aria-label="Close navigation menu" hidden></button>
 <div class="content" id="content"><div class="stars"></div>
 <header class="topbar"><div class="row topbar-current"><button class="mobilemenu" id="menu" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><strong id="pagetitle"># Chat</strong><span class="hint" id="topbarSubtitle">Talk with approved members</span></div><span class="topbar-online" id="topbarOnline" hidden>● <span id="memberCount">0 online</span></span></header>
 <section class="view" id="updates"><div class="orbit-history"><h2>Update History</h2><p>Release notes and recorded development changes (UTC dates).</p><article><strong>2026-12-14 (ET)</strong>
+ORBIT+ is now Zenith. Cosmos are now Zenith Points (ZP), with the same balances and game rewards. New Z emblem, wordmark, login branding and app identity; existing accounts and functionality retained.</article><article><strong>2026-12-14 (ET)</strong>
 Station identity redesign: introduced orbital navigation icons, numbered communication and control sections, a new split home hero, an asymmetric launch deck, angular signature panels, and consistent responsive styling. Existing member preferences, features and database logic preserved.</article><article><strong>2026-11-28 (ET)</strong>
 Visual refresh: refined navigation, readable chat, cleaner DM directory, improved announcements and update cards, consistent page corners, mobile spacing and login/approval presentation. Existing features and custom themes retained.</article><article><strong>2026-11-28 (ET)</strong>
 Added administrator approval notifications for pending applications, unread verification messages and unreviewed member reports, with a report review panel.</article><article><strong>2026-11-28 (ET)</strong>
@@ -454,7 +455,7 @@ Add mobile-style chat composer and admin ban/unban interface</article><article><
 Correct policy qualification so admins can ban non-admin members</article><article><strong>2026-11-23</strong>
 Add database-enforced language filter and admin ban/unban rules</article><article><strong>2026-11-23</strong>
 Document ORBIT + Chat, online status, staff announcements and moderator controls</article><article><strong>2026-11-23</strong>
-Keep chat panel at full viewport height and correctly hide announcement editor</article></div></section><section class="view" id="home" aria-label="ORBIT + homepage">
+Keep chat panel at full viewport height and correctly hide announcement editor</article></div></section><section class="view" id="home" aria-label="Zenith homepage">
  <div class="home-cosmos-motion" aria-hidden="true">
   <span class="home-motion-stars home-motion-stars-back"></span>
   <span class="home-motion-stars home-motion-stars-front"></span>
@@ -462,16 +463,16 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
   <span class="home-motion-orbit home-motion-orbit-two"><span class="home-motion-planet home-motion-planet-two"></span></span>
   <span class="home-motion-comet"></span>
  </div>
- <div class="orbit-home-hero"><div class="orbit-hero-copy"><span class="orbit-kicker"><span class="orbit-kicker-dot" aria-hidden="true"></span> YOUR PRIVATE NETWORK</span><h1>Find your<br><span>orbit.</span></h1><div class="home-slogan">STAY IN THE LOOP.</div><p id="homeGreeting">Welcome to your circle.</p><div class="orbit-hero-caption">More connections. Less distractions.</div></div><div class="orbit-hero-visual" aria-hidden="true"><span class="orbit-hero-ring orbit-ring-one"></span><span class="orbit-hero-ring orbit-ring-two"></span><span class="orbit-hero-ring orbit-ring-three"></span><span class="orbit-hero-cross cross-one"></span><span class="orbit-hero-cross cross-two"></span><div class="home-brandmark">
-   <img src="assets/orbit-logo.png" alt="" class="home-studio-logo">
-   <span class="home-brand-plus" aria-hidden="true">+</span>
+ <div class="orbit-home-hero"><div class="orbit-hero-copy"><span class="orbit-kicker"><span class="orbit-kicker-dot" aria-hidden="true"></span> YOUR PRIVATE NETWORK</span><h1>Reach your<br><span>zenith.</span></h1><div class="home-slogan">STAY IN THE LOOP.</div><p id="homeGreeting">Welcome to your circle.</p><div class="orbit-hero-caption">More connections. Less distractions.</div></div><div class="orbit-hero-visual" aria-hidden="true"><span class="orbit-hero-ring orbit-ring-one"></span><span class="orbit-hero-ring orbit-ring-two"></span><span class="orbit-hero-ring orbit-ring-three"></span><span class="orbit-hero-cross cross-one"></span><span class="orbit-hero-cross cross-two"></span><div class="home-brandmark">
+   <img src="assets/zenith-mark.svg" alt="" class="home-studio-logo">
+   
   </div>
-  <span class="orbit-visual-label">O+ / STATION 01</span></div></div>
+  <span class="orbit-visual-label">Z / STATION 01</span></div></div>
  <div class="home-studio-content">
   <div class="home-personalize-row"><span>Make your corner of the cosmos your own.</span><button type="button" id="homeCustomizeButton"><span aria-hidden="true">✦</span> Customize Home</button></div>
   <section class="home-featured home-announcements" aria-labelledby="homeAnnouncementHeading">
     <header class="home-announcements-head">
-      <div><span class="home-eyebrow">LATEST FROM ORBIT + STAFF</span>
+      <div><span class="home-eyebrow">LATEST FROM Zenith STAFF</span>
         <h2 id="homeAnnouncementHeading">Announcements</h2>
         <p>Official updates from the Admin and Moderators</p>
       </div>
@@ -486,50 +487,50 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
    <button type="button" id="homeChatLink" class="home-feature-card"><span class="orbit-card-index" aria-hidden="true">01 / COMMS</span><span class="feature-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><b>Chat</b><small>Talk with everyone</small></button>
    <button type="button" id="homeAnnouncementsLink" class="home-feature-card"><span class="orbit-card-index" aria-hidden="true">02 / SIGNALS</span><span class="feature-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-5v14L3 14zM7 16l2 5h3l-2-4M19 9l3-2m-3 5h3m-3 3 3 2"/></svg></span><b>Announcements</b><small>Updates from staff</small></button>
    <button type="button" id="homeDMsLink" class="home-feature-card"><span class="orbit-card-index" aria-hidden="true">03 / PRIVATE</span><span class="feature-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><b>Direct Messages</b><small>One-on-one conversations</small></button>
-   <button type="button" id="homeStudioLink" class="home-feature-card"><span class="orbit-card-index" aria-hidden="true">04 / STUDIO</span><span class="feature-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/></svg></span><b>Orbit Studio</b><small>All customization is free</small></button>
-   <button type="button" id="homeGamesLink" class="home-feature-card"><span class="orbit-card-index" aria-hidden="true">05 / ARCADE</span><span class="feature-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h8c3 0 4 2 5 6l1 3c.5 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.5 1-4-2l1-3c1-4 2-6 5-6Z"/><path d="M6 10v5m-2.5-2.5h5m8-1h.1m2 3h.1"/></svg></span><b>Games</b><small>Play & earn Cosmos</small></button>
+   <button type="button" id="homeStudioLink" class="home-feature-card"><span class="orbit-card-index" aria-hidden="true">04 / STUDIO</span><span class="feature-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/></svg></span><b>Zenith Studio</b><small>All customization is free</small></button>
+   <button type="button" id="homeGamesLink" class="home-feature-card"><span class="orbit-card-index" aria-hidden="true">05 / ARCADE</span><span class="feature-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h8c3 0 4 2 5 6l1 3c.5 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.5 1-4-2l1-3c1-4 2-6 5-6Z"/><path d="M6 10v5m-2.5-2.5h5m8-1h.1m2 3h.1"/></svg></span><b>Games</b><small>Play & earn Zenith Points</small></button>
    <button type="button" id="homeLeaderboardLink" class="home-feature-card"><span class="orbit-card-index" aria-hidden="true">06 / RANKINGS</span><span class="feature-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 14v5m-5 1h10"/></svg></span><b>Leaderboard</b><small>See the top scores</small></button>
   </div>
-  <p class="home-tail">MORE CONNECTIONS <span>·</span> LESS DISTRACTIONS <span>·</span> ONE ORBIT +</p>
+  <p class="home-tail">MORE CONNECTIONS <span>·</span> LESS DISTRACTIONS <span>·</span> ONE ZENITH</p>
  </div>
 </section>
-<section class="view" id="games" aria-label="ORBIT + Arcade">
+<section class="view" id="games" aria-label="Zenith Arcade">
  <div class="arcade-scroll">
-  <header class="arcade-hero"><div class="arcade-eyebrow">✦ ORBIT + MINI GAMES</div>
-   <div class="arcade-hero-top"><div><h1>Orbit Arcade <span>✦</span></h1>
-   <p>16 arcade and puzzle games. Earn free Cosmos from scores, and play at your own pace.</p></div>
-   <div class="arcade-wallet" aria-label="Your Cosmos"><span>YOUR COSMOS</span><strong>✦ <span id="arcadeBalance">0</span></strong><small><span id="arcadeEarnedToday">0</span> earned today · no earning cap</small></div></div>
+  <header class="arcade-hero"><div class="arcade-eyebrow">✦ Zenith MINI GAMES</div>
+   <div class="arcade-hero-top"><div><h1>Zenith Arcade <span>✦</span></h1>
+   <p>16 arcade and puzzle games. Earn free Zenith Points from scores, and play at your own pace.</p></div>
+   <div class="arcade-wallet" aria-label="Your Zenith Points"><span>YOUR ZENITH POINTS</span><strong>✦ <span id="arcadeBalance">0</span></strong><small><span id="arcadeEarnedToday">0</span> earned today · no earning cap</small></div></div>
   </header>
   <div class="arcade-launch-instructions"><span class="arcade-launch-icon">▣</span><span>Pick a cartridge to open its own full-screen game.</span><span class="arcade-launch-sub">Free to play · no purchases</span></div>
   <div class="arcade-catalog" id="arcadeCatalog" aria-label="Choose a game">
-   <button type="button" class="arcade-game-card selected" data-arcade-game="tetris" aria-pressed="true"><span class="arcade-card-art tetris-art" aria-hidden="true">▦</span><span class="arcade-card-text"><b>Tetris</b><small>Stack blocks, clear lines</small><em>2% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="snake" aria-pressed="false"><span class="arcade-card-art snake-art" aria-hidden="true">〰</span><span class="arcade-card-text"><b>Snake</b><small>Collect stars, avoid walls</small><em>50% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="flappy" aria-pressed="false"><span class="arcade-card-art flappy-art" aria-hidden="true">🐦</span><span class="arcade-card-text"><b>Flappy Bird</b><small>Fly between obstacles</small><em>100% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="game2048" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">2048</span><span class="arcade-card-text"><b>2048</b><small>Merge number tiles</small><em>1% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="blockblast" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">▦</span><span class="arcade-card-text"><b>Block Blast</b><small>Fill rows and columns</small><em>5% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="breakout" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">▤</span><span class="arcade-card-text"><b>Block Breaker</b><small>Bounce to clear bricks</small><em>10% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="dino" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">🦖</span><span class="arcade-card-text"><b>Dino Run</b><small>Jump over obstacles</small><em>5% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="fruitninja" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">🍉</span><span class="arcade-card-text"><b>Fruit Ninja</b><small>Slice the flying fruit</small><em>25% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="geodash" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">◆</span><span class="arcade-card-text"><b>Geometry Run</b><small>Jump to dodge spikes</small><em>5% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="girder" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">🦍</span><span class="arcade-card-text"><b>Girder Gorilla</b><small>Climb and dodge barrels</small><em>50% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="minesweeper" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">⚑</span><span class="arcade-card-text"><b>Minesweeper</b><small>Clear the hidden mines</small><em>50% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="pacman" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">●</span><span class="arcade-card-text"><b>Maze Chase</b><small>Eat stars, avoid ghosts</small><em>25% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="slither" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">〰</span><span class="arcade-card-text"><b>Slither</b><small>Grow your glowing trail</small><em>50% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="slope" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">⚫</span><span class="arcade-card-text"><b>Slope</b><small>Dodge obstacles downhill</small><em>5% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="sudoku" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">9</span><span class="arcade-card-text"><b>Sudoku</b><small>Fill the number puzzle</small><em>50% score → Cosmos</em></span></button>
-   <button type="button" class="arcade-game-card" data-arcade-game="wordle" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">A</span><span class="arcade-card-text"><b>Word Guess</b><small>Guess the hidden word</small><em>100% score → Cosmos</em></span></button>
+   <button type="button" class="arcade-game-card selected" data-arcade-game="tetris" aria-pressed="true"><span class="arcade-card-art tetris-art" aria-hidden="true">▦</span><span class="arcade-card-text"><b>Tetris</b><small>Stack blocks, clear lines</small><em>2% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="snake" aria-pressed="false"><span class="arcade-card-art snake-art" aria-hidden="true">〰</span><span class="arcade-card-text"><b>Snake</b><small>Collect stars, avoid walls</small><em>50% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="flappy" aria-pressed="false"><span class="arcade-card-art flappy-art" aria-hidden="true">🐦</span><span class="arcade-card-text"><b>Flappy Bird</b><small>Fly between obstacles</small><em>100% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="game2048" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">2048</span><span class="arcade-card-text"><b>2048</b><small>Merge number tiles</small><em>1% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="blockblast" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">▦</span><span class="arcade-card-text"><b>Block Blast</b><small>Fill rows and columns</small><em>5% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="breakout" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">▤</span><span class="arcade-card-text"><b>Block Breaker</b><small>Bounce to clear bricks</small><em>10% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="dino" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">🦖</span><span class="arcade-card-text"><b>Dino Run</b><small>Jump over obstacles</small><em>5% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="fruitninja" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">🍉</span><span class="arcade-card-text"><b>Fruit Ninja</b><small>Slice the flying fruit</small><em>25% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="geodash" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">◆</span><span class="arcade-card-text"><b>Geometry Run</b><small>Jump to dodge spikes</small><em>5% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="girder" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">🦍</span><span class="arcade-card-text"><b>Girder Gorilla</b><small>Climb and dodge barrels</small><em>50% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="minesweeper" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">⚑</span><span class="arcade-card-text"><b>Minesweeper</b><small>Clear the hidden mines</small><em>50% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="pacman" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">●</span><span class="arcade-card-text"><b>Maze Chase</b><small>Eat stars, avoid ghosts</small><em>25% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="slither" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">〰</span><span class="arcade-card-text"><b>Slither</b><small>Grow your glowing trail</small><em>50% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="slope" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">⚫</span><span class="arcade-card-text"><b>Slope</b><small>Dodge obstacles downhill</small><em>5% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="sudoku" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">9</span><span class="arcade-card-text"><b>Sudoku</b><small>Fill the number puzzle</small><em>50% score → Zenith Points</em></span></button>
+   <button type="button" class="arcade-game-card" data-arcade-game="wordle" aria-pressed="false"><span class="arcade-card-art" aria-hidden="true">A</span><span class="arcade-card-text"><b>Word Guess</b><small>Guess the hidden word</small><em>100% score → Zenith Points</em></span></button>
   </div>
   <div class="arcade-play-layout">
    <div class="arcade-immersive-bar" id="arcadeImmersiveBar">
     <button type="button" id="arcadeBack" class="arcade-back-button">← Back to Arcade</button>
-    <div class="arcade-immersive-label"><small>ORBIT + ARCADE</small><strong id="arcadeImmersiveName">Tetris</strong></div>
+    <div class="arcade-immersive-label"><small>Zenith ARCADE</small><strong id="arcadeImmersiveName">Tetris</strong></div>
     <button type="button" id="arcadeNativeFullscreen" class="arcade-screen-button" title="Use your browser's full screen">⛶ Full screen</button>
    </div>
    <div class="arcade-stage-wrap">
     <div class="arcade-stage-bar">
       <div class="arcade-hud-best"><span class="arcade-hud-crown">♛</span><span>BEST</span><b id="arcadeBest">0</b></div>
       <div class="arcade-hud-score"><span class="arcade-hud-heart" aria-hidden="true">♥</span><small id="arcadeCurrentName">Tetris</small><strong id="arcadeScore">0</strong></div>
-      <div class="arcade-hud-wallet"><span>✦ COSMOS</span><b id="arcadeHudCosmos">0</b></div>
+      <div class="arcade-hud-wallet"><span>✦ ZP</span><b id="arcadeHudCosmos">0</b></div>
     </div>
     <div class="arcade-stage-display">
      <aside class="arcade-tetris-side arcade-tetris-hold" id="arcadeTetrisHold">
@@ -556,43 +557,43 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
    </div>
    <aside class="arcade-info">
     <div class="arcade-info-card"><h2 id="arcadeInfoTitle">How to play Tetris</h2><p id="arcadeInstructions">Move blocks with ← →, rotate with ↑, and drop with ↓ or Space.</p>
-     <h3>Cosmos rate</h3><p id="arcadeConversion">2% of your Tetris score. A score of 500 earns 10 Cosmos.</p>
-     <p class="arcade-note">Cosmos is a free, virtual ORBIT + token. It can't be purchased, transferred, or redeemed for money.</p>
+     <h3>Zenith Points earning rate</h3><p id="arcadeConversion">2% of your Tetris score. A score of 500 earns 10 Zenith Points.</p>
+     <p class="arcade-note">Zenith Points are free, virtual Zenith tokens. It can't be purchased, transferred, or redeemed for money.</p>
     </div>
     <div class="arcade-info-card"><h2>Your best scores</h2><div id="arcadePersonalBests" class="arcade-best-list"><p>No scores yet.</p></div></div>
-    <div class="arcade-info-card arcade-wellbeing"><h2>Play your way</h2><p>All games and profile customizations stay free. There are no Cosmos earning caps and no real-money rewards.</p></div>
+    <div class="arcade-info-card arcade-wellbeing"><h2>Play your way</h2><p>All games and profile customizations stay free. There are no Zenith Points earning caps and no real-money rewards.</p></div>
     <p id="arcadeStatus" class="arcade-status" role="status" aria-live="polite"></p>
    </aside>
   </div>
  </div>
 </section>
-<section class="view" id="leaderboard" aria-label="ORBIT + Leaderboard">
+<section class="view" id="leaderboard" aria-label="Zenith Leaderboard">
  <div class="leaderboard-scroll">
   <header class="leaderboard-intro">
-   <div class="leaderboard-eyebrow">♛ ORBIT + RANKINGS</div>
+   <div class="leaderboard-eyebrow">♛ Zenith RANKINGS</div>
    <h1>Leaderboard <span>✦</span></h1>
-   <p>Celebrate high scores from approved ORBIT + members. Rankings show nicknames only.</p>
+   <p>Celebrate high scores from approved Zenith members. Rankings show nicknames only.</p>
   </header>
   <div class="leaderboard-shell">
    <div class="leaderboard-picker">
     <label for="leaderboardGame">Rankings for</label>
-    <select id="leaderboardGame" aria-label="Choose a game or Cosmos balance"><option value="cosmos">✦ Total Cosmos</option></select>
+    <select id="leaderboardGame" aria-label="Choose a game or Zenith Points balance"><option value="cosmos">✦ Total ZP</option></select>
     <button type="button" id="leaderboardRefresh">↻ Refresh</button>
    </div>
    <div class="leaderboard-privacy-row"><span>Only members who choose to appear are listed.</span><button id="leaderboardManagePrivacy" type="button">Manage my visibility</button></div>
    <div id="leaderboardPodium" class="leaderboard-podium" aria-label="Top three players"></div>
-   <div class="leaderboard-list-header"><span>RANK</span><span>PLAYER</span><span id="leaderboardScoreLabel">COSMOS</span></div>
+   <div class="leaderboard-list-header"><span>RANK</span><span>PLAYER</span><span id="leaderboardScoreLabel">ZENITH POINTS</span></div>
    <div id="leaderboardRows" class="leaderboard-rows" role="list"><p class="leaderboard-empty">Loading rankings…</p></div>
    <p id="leaderboardStatus" class="leaderboard-feedback" role="status" aria-live="polite"></p>
-   <p class="leaderboard-disclaimer">Scores are saved from browser games. They have basic anti-abuse checks but are not independently verified competition results. Cosmetics in Orbit Studio are always free.</p>
+   <p class="leaderboard-disclaimer">Scores are saved from browser games. They have basic anti-abuse checks but are not independently verified competition results. Cosmetics in Zenith Studio are always free.</p>
   </div>
  </div>
 </section>
 <section class="view" id="studio" aria-label="Free appearance customization">
  <div class="studio-scroll">
   <div class="studio-hero">
-   <div><span class="studio-eyebrow">PERSONALIZE YOUR ORBIT</span>
-   <h1>Orbit Studio <span>✦</span></h1>
+   <div><span class="studio-eyebrow">PERSONALIZE YOUR ZENITH</span>
+   <h1>Zenith Studio <span>✦</span></h1>
    <p>Make your own look. Everything here is free, forever.</p></div>
    <span class="studio-free">ALL FREE</span>
   </div>
@@ -601,7 +602,7 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
     <div class="studio-preview-bg">
      <div id="studioAvatar" class="orbit-avatar studio-large-avatar">🪐</div>
      <h2 id="studioDisplayName">Your name</h2>
-     <span class="studio-preview-role">ORBIT + MEMBER</span>
+     <span class="studio-preview-role">Zenith MEMBER</span>
     </div>
     <label class="studio-file-button" for="studioUploadFile">Upload profile picture</label>
     <input id="studioUploadFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
@@ -613,7 +614,7 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
     <section class="studio-section palette-studio-section" aria-labelledby="paletteTitle">
       <div class="studio-section-heading">
         <div><h2 id="paletteTitle">Whole website colors <span class="palette-star">✦</span></h2>
-          <p>Make your own color combination for ORBIT +. Tap a swatch to open the color picker. Your changes appear instantly.</p>
+          <p>Make your own color combination for Zenith. Tap a swatch to open the color picker. Your changes appear instantly.</p>
         </div><span>ALL FREE</span>
       </div>
       <div class="palette-presets-header">Quick combinations</div>
@@ -630,8 +631,8 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
         <div class="palette-live-preview" aria-label="Theme color preview">
           <div class="palette-preview-title"><span class="palette-dot"></span> LIVE PREVIEW <small>Your own look</small></div>
           <div class="palette-preview-window" id="paletteMiniPreview">
-            <div class="palette-preview-side"><b>ORBIT +</b><span>⌂ Home</span><span># Chat</span><span>✉ Messages</span></div>
-            <div class="palette-preview-main"><div class="palette-preview-head"># Chat <span>● Online</span></div><div class="palette-preview-message">Your colors. Your Orbit.</div><div class="palette-preview-composer"><span>Write a message...</span><b>➤</b></div></div>
+            <div class="palette-preview-side"><b>Zenith</b><span>⌂ Home</span><span># Chat</span><span>✉ Messages</span></div>
+            <div class="palette-preview-main"><div class="palette-preview-head"># Chat <span>● Online</span></div><div class="palette-preview-message">Your colors. Your Zenith.</div><div class="palette-preview-composer"><span>Write a message...</span><b>➤</b></div></div>
           </div>
           <p class="palette-contrast-note" id="paletteContrast" aria-live="polite">Choose text colors that remain easy to read.</p>
         </div>
@@ -639,7 +640,7 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
       <div class="palette-actions">
         <button id="paletteSave" type="button" class="palette-primary" disabled>Save my palette</button>
         <button id="paletteUndo" type="button" class="palette-secondary" disabled>Undo changes</button>
-        <button id="paletteReset" type="button" class="palette-secondary">Original ORBIT + colors</button>
+        <button id="paletteReset" type="button" class="palette-secondary">Original Zenith colors</button>
       </div>
       <p id="paletteStatus" class="palette-status" role="status" aria-live="polite"></p>
     </section>
@@ -647,11 +648,11 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
     <section class="studio-section"><div class="studio-section-heading"><div><h2>Avatar rings</h2><p>Frames and glowing effects everyone can see around your profile picture.</p></div><span>FREE</span></div><div class="studio-options studio-ring-options" id="studioRingOptions"></div></section>
     <section class="studio-section"><div class="studio-section-heading"><div><h2>Display-name fonts</h2><p>Your name's font appears for other members in chats and the member list.</p></div><span>FREE</span></div><div class="studio-options" id="studioFontOptions"></div></section>
     <section class="studio-section"><div class="studio-section-heading"><div><h2>Home themes</h2><p>Choose a ready-made color combination for your home screen.</p></div><span>FREE</span></div><div class="studio-options studio-theme-options" id="studioThemeOptions"></div></section>
-    <section class="studio-section studio-home-editor" id="studioHomeBackgroundSettings"><div class="studio-section-heading"><div><h2>Home background & motion</h2><p>Change the scene, recolor the classic Orbit art, and decide whether your space moves.</p></div><span>FREE</span></div>
-     <div class="home-editor-preview" id="homeEditorPreview"><span class="home-editor-preview-logo">✦ ORBIT +</span><span class="home-editor-preview-caption">YOUR PERSONAL HOME</span><span class="home-editor-preview-planet" aria-hidden="true"></span></div>
+    <section class="studio-section studio-home-editor" id="studioHomeBackgroundSettings"><div class="studio-section-heading"><div><h2>Home background & motion</h2><p>Change the scene, recolor the classic space art, and decide whether your space moves.</p></div><span>FREE</span></div>
+     <div class="home-editor-preview" id="homeEditorPreview"><span class="home-editor-preview-logo">✦ Zenith</span><span class="home-editor-preview-caption">YOUR PERSONAL HOME</span><span class="home-editor-preview-planet" aria-hidden="true"></span></div>
      <div class="home-editor-label">Choose a background</div>
      <div class="home-editor-backgrounds" id="homeBackgroundChoices" role="group" aria-label="Homepage background">
-      <button type="button" class="home-background-choice" data-home-choice="original" aria-pressed="true"><span class="home-background-swatch home-bg-original"></span><strong>Original Orbit</strong><small>The classic space scene</small></button>
+      <button type="button" class="home-background-choice" data-home-choice="original" aria-pressed="true"><span class="home-background-swatch home-bg-original"></span><strong>Original space scene</strong><small>The classic space scene</small></button>
       <button type="button" class="home-background-choice" data-home-choice="space" aria-pressed="false"><span class="home-background-swatch home-bg-space"></span><strong>Deep Space</strong><small>A different cosmic backdrop</small></button>
       <button type="button" class="home-background-choice" data-home-choice="starfield" aria-pressed="false"><span class="home-background-swatch home-bg-starfield"></span><strong>Starlight</strong><small>A calm field of stars</small></button>
       <button type="button" class="home-background-choice" data-home-choice="gradient" aria-pressed="false"><span class="home-background-swatch home-bg-gradient"></span><strong>Cosmic Gradient</strong><small>Soft atmospheric colors</small></button>
@@ -671,7 +672,7 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
 <section class="view" id="settings" aria-label="Member settings">
 <div class="settings-scroll">
  <header class="settings-hero">
-  <div class="settings-kicker"><span class="settings-kicker-icon">⚙</span> YOUR ORBIT + ACCOUNT</div>
+  <div class="settings-kicker"><span class="settings-kicker-icon">⚙</span> YOUR Zenith ACCOUNT</div>
   <h1>Settings <span>✦</span></h1>
   <p>Make your profile yours. Set your availability, share a little about yourself, and control your account.</p>
  </header>
@@ -686,23 +687,23 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
   </nav>
   <div class="settings-panels">
    <div class="settings-panel active" data-settings-panel="account">
-    <div class="settings-panel-heading"><h2>My Account</h2><p>Your ORBIT + identity and profile preview</p></div>
+    <div class="settings-panel-heading"><h2>My Account</h2><p>Your Zenith identity and profile preview</p></div>
     <div class="settings-account-banner"><div id="settingsAvatar" class="orbit-avatar settings-avatar">🪐</div>
-      <div class="settings-account-info"><strong id="settingsDisplayName">Member</strong><span id="settingsPreviewStatus">● Online</span><small id="settingsAccountRole">ORBIT + Member</small></div>
+      <div class="settings-account-info"><strong id="settingsDisplayName">Member</strong><span id="settingsPreviewStatus">● Online</span><small id="settingsAccountRole">Zenith Member</small></div>
       <button type="button" id="settingsEditAvatar" class="settings-secondary">Edit avatar</button>
     </div>
-    <div class="settings-row"><div><b>Display name</b><p>Your approved ORBIT + nickname</p></div><strong id="settingsNameValue">Member</strong></div>
+    <div class="settings-row"><div><b>Display name</b><p>Your approved Zenith nickname</p></div><strong id="settingsNameValue">Member</strong></div>
     <div class="settings-row"><div><b>School email</b><p>Private to your account and the administrator</p></div><strong id="settingsEmailValue">—</strong></div>
-    <div class="settings-row"><div><b>Account access</b><p>Administrator approval required to use ORBIT +</p></div><strong>Approved member</strong></div>
+    <div class="settings-row"><div><b>Account access</b><p>Administrator approval required to use Zenith</p></div><strong>Approved member</strong></div>
     <div class="settings-info">Your public profile shows your nickname, avatar, availability, and bio. Your school email and password are never shown to other members.</div>
    </div>
    <div class="settings-panel" data-settings-panel="presence">
-    <div class="settings-panel-heading"><h2>Presence & Status</h2><p>Let friends know when you're available, just like in Alan's ORBIT.</p></div>
+    <div class="settings-panel-heading"><h2>Presence & Status</h2><p>Let friends know when you're available.</p></div>
     <div class="settings-status-options" role="radiogroup" aria-label="Choose your availability">
      <label class="settings-status-choice"><input type="radio" name="settingsPresence" value="online" checked><span class="settings-presence-dot online"></span><span><b>Online</b><small>Available to chat</small></span></label>
      <label class="settings-status-choice"><input type="radio" name="settingsPresence" value="idle"><span class="settings-presence-dot idle"></span><span><b>Idle</b><small>Away for a little while</small></span></label>
      <label class="settings-status-choice"><input type="radio" name="settingsPresence" value="dnd"><span class="settings-presence-dot dnd"></span><span><b>Do Not Disturb</b><small>Busy — suppress browser notifications</small></span></label>
-     <label class="settings-status-choice"><input type="radio" name="settingsPresence" value="invisible"><span class="settings-presence-dot invisible"></span><span><b>Invisible</b><small>Appear offline while still using ORBIT +</small></span></label>
+     <label class="settings-status-choice"><input type="radio" name="settingsPresence" value="invisible"><span class="settings-presence-dot invisible"></span><span><b>Invisible</b><small>Appear offline while still using Zenith</small></span></label>
     </div>
     <label for="settingsCustomStatus" class="settings-form-label">Custom status <small>(up to 80 characters)</small></label>
     <input id="settingsCustomStatus" class="settings-input" type="text" maxlength="80" placeholder="e.g. Doing homework 📚, At soccer practice ⚽" autocomplete="off">
@@ -713,43 +714,43 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
     <div class="settings-panel-heading"><h2>About Me</h2><p>Give your friends a little more to recognize you by.</p></div>
     <label for="settingsBio" class="settings-form-label">Bio <small>(up to 190 characters)</small></label>
     <textarea id="settingsBio" rows="4" maxlength="190" class="settings-textarea" placeholder="Tell your friends a little about yourself."></textarea>
-    <p class="settings-helper"><span id="settingsBioCount">0</span>/190 characters · Visible only to approved ORBIT + members</p>
+    <p class="settings-helper"><span id="settingsBioCount">0</span>/190 characters · Visible only to approved Zenith members</p>
     <label for="settingsAvatarColor" class="settings-form-label">Default avatar background</label>
     <div class="settings-color-row"><input type="color" id="settingsAvatarColor" value="#416ECB"><span>Used behind your avatar when you haven't uploaded a photo.</span></div>
-    <label class="settings-toggle" for="settingsLeaderboardVisible"><span><b>Show me on the Leaderboard</b><small>Let approved ORBIT + members see your nickname and game scores. Off by default.</small></span><input id="settingsLeaderboardVisible" type="checkbox"></label>
+    <label class="settings-toggle" for="settingsLeaderboardVisible"><span><b>Show me on the Leaderboard</b><small>Let approved Zenith members see your nickname and game scores. Off by default.</small></span><input id="settingsLeaderboardVisible" type="checkbox"></label>
     <button type="button" id="settingsProfileSave" class="settings-primary">Save profile</button><p id="settingsProfileFeedback" class="settings-feedback" role="status"></p>
    </div>
    <div class="settings-panel" data-settings-panel="appearance">
-    <div class="settings-panel-heading"><h2>Appearance</h2><p>Everything in Orbit Studio is free.</p></div>
+    <div class="settings-panel-heading"><h2>Appearance</h2><p>Everything in Zenith Studio is free.</p></div>
     <div class="settings-studio-feature"><span class="settings-studio-glyph">✦</span>
-     <h3>Your entire Orbit, your style.</h3><p>Change your profile picture, animated avatar ring, display-name font, homepage, and whole-website colors.</p>
-     <button type="button" id="settingsOpenStudio" class="settings-primary">Open Orbit Studio →</button>
+     <h3>Your Zenith, your style.</h3><p>Change your profile picture, animated avatar ring, display-name font, homepage, and whole-website colors.</p>
+     <button type="button" id="settingsOpenStudio" class="settings-primary">Open Zenith Studio →</button>
     </div>
    </div>
    <div class="settings-panel" data-settings-panel="notifications">
-    <div class="settings-panel-heading"><h2>Notifications</h2><p>Choose what you want to hear about while ORBIT + is open in your browser.</p></div>
+    <div class="settings-panel-heading"><h2>Notifications</h2><p>Choose what you want to hear about while Zenith is open in your browser.</p></div>
     <label class="settings-toggle"><span><b>Direct Messages</b><small>Show a browser notification when someone sends you a message</small></span><input id="settingsNotifyDMs" type="checkbox"></label>
     <label class="settings-toggle"><span><b>Group Chat</b><small>Also notify me about new messages in the public Chat</small></span><input id="settingsNotifyChat" type="checkbox"></label>
-    <div class="settings-info">Notifications work while the ORBIT + tab remains open, if your browser allows them. This isn't a background push-notification service.</div>
+    <div class="settings-info">Notifications work while the Zenith tab remains open, if your browser allows them. This isn't a background push-notification service.</div>
     <button type="button" id="settingsEnableNotifications" class="settings-secondary">Allow browser notifications</button>
     <button type="button" id="settingsNotificationsSave" class="settings-primary">Save preferences</button><p id="settingsNotificationsFeedback" class="settings-feedback" role="status"></p>
    </div>
    <div class="settings-panel" data-settings-panel="security">
     <div class="settings-panel-heading"><h2>Security</h2><p>Protect your account and control your sessions.</p></div>
-    <label for="settingsNewPassword" class="settings-form-label">New ORBIT + password</label>
+    <label for="settingsNewPassword" class="settings-form-label">New Zenith password</label>
     <input id="settingsNewPassword" class="settings-input" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters">
     <label for="settingsConfirmPassword" class="settings-form-label">Confirm new password</label>
     <input id="settingsConfirmPassword" class="settings-input" type="password" autocomplete="new-password" minlength="8" placeholder="Type the password again">
-    <p class="settings-helper">Never use or share your school-account password. Changing your ORBIT + password may require an additional verification step.</p>
+    <p class="settings-helper">Never use or share your school-account password. Changing your Zenith password may require an additional verification step.</p>
     <button type="button" id="settingsPasswordSave" class="settings-primary">Change password</button><p id="settingsSecurityFeedback" class="settings-feedback" role="status"></p>
-    <div class="settings-danger-zone"><b>Sign out</b><p>Leave ORBIT + on this device.</p><button type="button" id="settingsLogout" class="settings-secondary">Sign out of ORBIT +</button></div>
+    <div class="settings-danger-zone"><b>Sign out</b><p>Leave Zenith on this device.</p><button type="button" id="settingsLogout" class="settings-secondary">Sign out of Zenith</button></div>
    </div>
   </div>
  </div>
 </div>
 </section>
 <section class="view active" id="text" data-channel="general"><div class="pane">
-<div id="accountBox" class="accountbar"><div class="row"><strong id="sessionStatus">Account connected to ORBIT +</strong><button class="control secondary hide" id="signout">Sign out</button></div><div id="authFields"><div class="row"><input class="field" style="max-width:220px" id="authNickname" maxlength="24" placeholder="Public nickname" aria-label="Public nickname"><input class="field" style="max-width:240px" type="email" id="authEmail" placeholder="School email (e.g. 24jamesh@tesdk12.net)" aria-label="School email address" inputmode="email" autocomplete="email"><input class="field" style="max-width:200px" type="password" id="authPassword" placeholder="Password" aria-label="Account password"></div><div class="row"><button class="control" id="signup">Register</button><button class="control secondary" id="signin">Log in</button></div></div><div id="authStatus" class="channel-note" aria-live="polite">ORBIT + registration uses @tesdk12.net school email addresses. Use a new password, not your school login password. Your email stays private.</div></div>
+<div id="accountBox" class="accountbar"><div class="row"><strong id="sessionStatus">Account connected to Zenith</strong><button class="control secondary hide" id="signout">Sign out</button></div><div id="authFields"><div class="row"><input class="field" style="max-width:220px" id="authNickname" maxlength="24" placeholder="Public nickname" aria-label="Public nickname"><input class="field" style="max-width:240px" type="email" id="authEmail" placeholder="School email (e.g. 24jamesh@tesdk12.net)" aria-label="School email address" inputmode="email" autocomplete="email"><input class="field" style="max-width:200px" type="password" id="authPassword" placeholder="Password" aria-label="Account password"></div><div class="row"><button class="control" id="signup">Register</button><button class="control secondary" id="signin">Log in</button></div></div><div id="authStatus" class="channel-note" aria-live="polite">Zenith registration uses @tesdk12.net school email addresses. Use a new password, not your school login password. Your email stays private.</div></div>
 <div class="two"><div class="card social-content">
 <div id="dmConversationBar" hidden><button id="dmBack" type="button">← All members</button></div>
 <div id="announcementsFeed" aria-live="polite"></div>
@@ -770,7 +771,7 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
   </div>
   <div class="composer-bottom"><span id="poststatus" class="feedback" role="status" aria-live="polite"></span><span id="composerHint">Enter to send · Shift + Enter for new line</span></div>
 </div></div>
-<div class="card"><div class="members-title">MEMBERS <span style="color:#9fb8f4">• Approved</span></div><div class="members-list" id="memberList"><span class="notice">Sign in to view registered members who opted into the directory.</span></div><hr style="border:0;border-top:1px solid #273979;margin:12px 0"><span class="tag">ORBIT + Chat</span><h3 id="sidebarChannelTitle">Chat</h3><p id="sidebarChannelText">A place for approved members to message each other.</p><p class="notice">Direct messages are visible only to their participants. Blocking and reporting are available.</p><p class="notice" id="connectionStatus">Messaging for approved members.</p></div></div></div></section>
+<div class="card"><div class="members-title">MEMBERS <span style="color:#9fb8f4">• Approved</span></div><div class="members-list" id="memberList"><span class="notice">Sign in to view registered members who opted into the directory.</span></div><hr style="border:0;border-top:1px solid #273979;margin:12px 0"><span class="tag">Zenith Chat</span><h3 id="sidebarChannelTitle">Chat</h3><p id="sidebarChannelText">A place for approved members to message each other.</p><p class="notice">Direct messages are visible only to their participants. Blocking and reporting are available.</p><p class="notice" id="connectionStatus">Messaging for approved members.</p></div></div></div></section>
 
 </div></div>
 <script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="orbit-studio.js"></script><script src="orbit-home-custom.js"></script><script src="orbit-member-settings.js"></script><script src="orbit-arcade-extras.js"></script><script src="orbit-arcade.js"></script><script src="orbit-leaderboard.js"></script>
@@ -792,7 +793,7 @@ async function checkMembership(){
  if(banResult.error){gateMessage('Unable to verify account access right now.',true);syncGate();return false}
  if(banResult.data){
   bannedAccount=true;
-  $('banReasonDisplay').textContent='Reason: '+(banResult.data.reason||'Violation of ORBIT + rules');
+  $('banReasonDisplay').textContent='Reason: '+(banResult.data.reason||'Violation of Zenith rules');
   syncGate();
   updateComposer();
   return false;
@@ -822,7 +823,7 @@ async function checkMembership(){
   const hasApplication=!!activeApplication;
   $('approvalNewApplicant').hidden=hasApplication;
   $('applicantChatArea').hidden=!hasApplication;
-  $('approvalHeading').textContent=hasApplication?(activeApplication.status==='rejected'?'Application not approved':'Pending Approval'):'Finish your ORBIT + Application';
+  $('approvalHeading').textContent=hasApplication?(activeApplication.status==='rejected'?'Application not approved':'Pending Approval'):'Finish your Zenith Application';
   $('approvalExplanation').textContent=hasApplication?(activeApplication.status==='rejected'?'Your application was not approved. Contact the administrator here if you need clarification.':'Your account is awaiting review. You can privately message the administrator below. The website will unlock after you are approved.'):'Enter your name and chosen nickname to request access. Only the administrator can review your application.';
   if(!hasApplication){
    $('applicationFirst').value=user.user_metadata?.first_name||'';
@@ -966,7 +967,7 @@ async function refreshBansAdmin(){
   info.append(name,reason);
   const unban=document.createElement('button');unban.type='button';unban.textContent='Unban';
   unban.onclick=async()=>{
-   if(!confirm('Restore ORBIT + access for '+(app?.nickname||'this account')+'?'))return;
+   if(!confirm('Restore Zenith access for '+(app?.nickname||'this account')+'?'))return;
    const {error}=await db.from('orbit_bans').delete().eq('user_id',b.user_id);
    $('banStatus').textContent=error?error.message:'Ban removed. The member can return if their signup is approved.';
    if(!error){await refreshBansAdmin();await refreshMemberRail()}
@@ -979,7 +980,7 @@ $('banAdd').onclick=async()=>{
  const id=$('banTarget').value,reason=$('banReason').value.trim();
  if(!id){$('banStatus').textContent='Choose an account to ban.';return}
  if(!reason){$('banStatus').textContent='Enter a reason so the person understands the ban.';return}
- if(!confirm('Ban this account from ORBIT +? They will lose access to messages and cannot send new ones.'))return;
+ if(!confirm('Ban this account from Zenith? They will lose access to messages and cannot send new ones.'))return;
  const btn=$('banAdd');btn.disabled=true;
  const {error}=await db.from('orbit_bans').insert({user_id:id,banned_by:user.id,reason:reason.slice(0,220)});
  btn.disabled=false;
@@ -996,10 +997,10 @@ function setGateMode(mode){
   $('gateFirstName').required=signup;
   $('gateLastName').required=signup;
   $('gatePassword').autocomplete=signup?'new-password':'current-password';
-  $('gateSubmit').textContent=signup?'Create ORBIT + account':'Log in to ORBIT +';
+  $('gateSubmit').textContent=signup?'Create Zenith account':'Log in to Zenith';
   $('gateLoginTab').setAttribute('aria-pressed',String(!signup));
   $('gateSignupTab').setAttribute('aria-pressed',String(signup));
-  gateMessage(signup?'Enter your name once. It will be saved to your account, while other players see only your nickname.':'Welcome back! Enter your ORBIT + account details.');
+  gateMessage(signup?'Enter your name once. It will be saved to your account, while other players see only your nickname.':'Welcome back! Enter your Zenith account details.');
 }
 function syncGate(){
   const isSignedIn=Boolean(db&&verified&&user&&memberApproved&&!bannedAccount);
@@ -1011,7 +1012,7 @@ function syncGate(){
   $('adminButton').classList.toggle('ready',isSignedIn&&adminApproved);
   if(!isSignedIn){$('adminPanel').hidden=true;unreadBadge($('adminButton'),0)}
   if(isSignedIn){
-    $('profileName').textContent=(user.user_metadata?.nickname||'ORBIT + Player').slice(0,24);
+    $('profileName').textContent=(user.user_metadata?.nickname||'Zenith Player').slice(0,24);
   }
 }
 $('gateLoginTab').addEventListener('click',()=>setGateMode('login'));
@@ -1123,7 +1124,7 @@ function activateView(viewId){
   document.querySelectorAll('[data-social]').forEach(link=>link.classList.remove('active'));
   $('dmDirectory').hidden=true;
   $('dmToggle').setAttribute('aria-expanded','false');
-  $('pagetitle').textContent=viewId==='updates'?'↻ Update History':viewId==='home'?'⌂ Home':viewId==='settings'?'⚙ Settings':viewId==='games'?'✦ Games':viewId==='leaderboard'?'♛ Leaderboard':'✦ Orbit Studio';
+  $('pagetitle').textContent=viewId==='updates'?'↻ Update History':viewId==='home'?'⌂ Home':viewId==='settings'?'⚙ Settings':viewId==='games'?'✦ Games':viewId==='leaderboard'?'♛ Leaderboard':'✦ Zenith Studio';
   $('topbarSubtitle').textContent='Stay in the Loop. Keep it simple.';
   $('topbarOnline').hidden=true;
   setSidebarOpen(false);
@@ -1194,7 +1195,7 @@ function openSocial(channel,recipientId=null){
  const target=memberRoster.find(p=>p.id===selected);
  const label=channel==='dm'?(target?'✉ '+target.nickname:'✉ Direct Messages'):channel==='announcements'?'📣 Announcements':'# Chat';
  $('pagetitle').textContent=label;
- $('topbarSubtitle').textContent=channel==='dm'?(target?'Private conversation':'Choose someone to message privately'):channel==='announcements'?'Updates from administrators and moderators':'Talk with approved ORBIT + members';
+ $('topbarSubtitle').textContent=channel==='dm'?(target?'Private conversation':'Choose someone to message privately'):channel==='announcements'?'Updates from administrators and moderators':'Talk with approved Zenith members';
  $('topbarOnline').hidden=channel!=='general';
  $('sidebarChannelTitle').textContent=channel==='dm'?'Direct Messages':channel==='announcements'?'Announcements':'Chat';
  $('sidebarChannelText').textContent=channel==='dm'?'Choose a member to start a private chat.':channel==='announcements'?'Only staff can create and edit announcements.':'Everyone approved can read and send messages.';
@@ -1348,7 +1349,7 @@ async function refreshMemberRail(){
   modIds=new Set((mods.data||[]).map(m=>m.user_id));
   blocked=new Set((blocks.data||[]).map(b=>b.blocked_id));
   isStaff=adminApproved||modIds.has(user.id);
-  window.OrbitSettings?.setRole(adminApproved?'ORBIT + Administrator':isStaff?'ORBIT + Moderator':'ORBIT + Member');
+  window.OrbitSettings?.setRole(adminApproved?'Zenith Administrator':isStaff?'Zenith Moderator':'Zenith Member');
   $('announcementsActions').classList.toggle('staff-visible',current==='announcements'&&isStaff);
   box.replaceChildren();
   const online=memberRoster.filter(p=>onlineNow(p.id)).sort((a,b)=>a.nickname.localeCompare(b.nickname));
@@ -1399,7 +1400,7 @@ async function loadAnnouncements(){
  for(const a of data){
   const card=document.createElement('article');card.className='announce-card'+(a.pinned?' pinned':'');
   const top=document.createElement('div');top.className='announce-top';
-  const name=document.createElement('span');name.className='announce-author';name.textContent=a.nickname||'ORBIT +';window.OrbitStudio?.decorateName(name,a.author_id);
+  const name=document.createElement('span');name.className='announce-author';name.textContent=a.nickname||'Zenith';window.OrbitStudio?.decorateName(name,a.author_id);
   const date=document.createElement('span');date.className='announce-meta';date.textContent=new Date(a.created_at).toLocaleString();
   top.append(name,date);
   if(a.pinned){const pin=document.createElement('span');pin.className='announce-pin';pin.textContent='Pinned';top.append(pin)}
@@ -1436,7 +1437,7 @@ $('announcementSave').onclick=async()=>{
  const payload={title,body,pinned};
  const operation=editingAnnouncement?
   db.from('announcements').update(payload).eq('id',editingAnnouncement):
-  db.from('announcements').insert({...payload,author_id:user.id,nickname:user.user_metadata?.nickname||'ORBIT + Staff'});
+  db.from('announcements').insert({...payload,author_id:user.id,nickname:user.user_metadata?.nickname||'Zenith Staff'});
  const {error:e}=await operation;
  btn.disabled=false;
  if(e){$('announcementsStatus').textContent=e.message;return}
@@ -1514,7 +1515,7 @@ async function authUI(){
   if(!db){
     $('connectionStatus').textContent='Database not connected.';
     show('authFields',false);
-    gateMessage('Account service is not configured. Please contact the ORBIT + administrator.',true);
+    gateMessage('Account service is not configured. Please contact the Zenith administrator.',true);
     return;
   }
   if(user&&memberApproved){
@@ -1529,7 +1530,7 @@ async function authUI(){
     await window.OrbitLeaderboard?.init(db,user);
     await loadHomeAnnouncements();
     await window.OrbitSettings?.init(db,user,{
-      role:adminApproved?'ORBIT + Administrator':isStaff?'ORBIT + Moderator':'ORBIT + Member',
+      role:adminApproved?'Zenith Administrator':isStaff?'Zenith Moderator':'Zenith Member',
       onUpdate:async()=>{await refreshMemberRail();if(current==='general'||current==='dm')await loadMessages()},
       onMessage:id=>openSocial('dm',id),
       onOpenStudio:openStudio
