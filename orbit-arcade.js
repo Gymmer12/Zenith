@@ -1,6 +1,6 @@
-/* ORBIT + Arcade — original browser mini-game implementations.
+/* Zenith Arcade — original browser mini-game implementations.
  * Tetris (falling blocks), Snake, Flappy Bird style flight.
- * Cosmos is non-redeemable, earned in capped amounts through Supabase RPC.
+ * Zenith Points are non-redeemable, earned in capped amounts through Supabase RPC.
  * Scores originate in the browser; server checks rate/eligibility, not full gameplay.
  */
 (function(){
@@ -13,9 +13,9 @@ const holdCtx=holdCanvas?.getContext('2d'),nextCtx=nextCanvas?.getContext('2d');
 const ctx=canvas?.getContext('2d');
 const W=340,H=480;
 const RULES={
- tetris:{name:'Tetris',instructions:'Move with ← →, rotate with ↑, soft drop with ↓, and hard drop with Space. Clear lines for points.',conversion:'2% of your Tetris points. A score of 500 earns 10 Cosmos. Formula: score ÷ 50.'},
- snake:{name:'Snake',instructions:'Use ← ↑ → ↓ or WASD to steer. Collect glowing stars. Avoid walls and your own tail.',conversion:'50% of your apples collected. 20 apples earn 10 Cosmos. Formula: score ÷ 2.'},
- flappy:{name:'Flappy Bird',instructions:'Press Space, ↑, tap the canvas, or use the Flap button to fly. Pass through gaps to score.',conversion:'100% of pipes passed. 10 pipes earn 10 Cosmos. Formula: 1 Cosmos per pipe.'},
+ tetris:{name:'Tetris',instructions:'Move with ← →, rotate with ↑, soft drop with ↓, and hard drop with Space. Clear lines for points.',conversion:'2% of your Tetris points. A score of 500 earns 10 Zenith Points. Formula: score ÷ 50.'},
+ snake:{name:'Snake',instructions:'Use ← ↑ → ↓ or WASD to steer. Collect glowing stars. Avoid walls and your own tail.',conversion:'50% of your apples collected. 20 apples earn 10 Zenith Points. Formula: score ÷ 2.'},
+ flappy:{name:'Flappy Bird',instructions:'Press Space, ↑, tap the canvas, or use the Flap button to fly. Pass through gaps to score.',conversion:'100% of pipes passed. 10 pipes earn 10 Zenith Points. Formula: 1 Zenith Point per pipe.'},
  ...(EXTRAS?.RULES||{})
 };
 const COLORS=['#000000','#84d4fc','#8198ff','#fbce7b','#bf8eff','#6cedc2','#ff8393','#629dff'];
@@ -62,7 +62,7 @@ function updateWallet(){
 async function loadSummary(){
  if(!db||!member)return;
  const {data,error}=await db.rpc('orbit_game_summary');
- if(error){setStatus('Cosmos balance unavailable: '+error.message);return}
+ if(error){setStatus('Zenith Points balance unavailable: '+error.message);return}
  if(data&&typeof data==='object'){
   wallet={total:Number(data.total||0),today:Number(data.today||0),daily_cap:null,best:data.best||wallet.best};
   updateWallet();
@@ -423,14 +423,14 @@ async function endGame(reason){
  playing=false;paused=false;waiting=true;cancelAnimationFrame(requestId);setControls();
  const session=runId;runId=null;
  const final=score,owner=member?.id,finishedGame=game,claimClient=db;
- setOverlay(reason||'Round finished','Score: '+final.toLocaleString()+'. Checking Cosmos earned…');
+ setOverlay(reason||'Round finished','Score: '+final.toLocaleString()+'. Checking Zenith Points earned…');
  if(!session||!claimClient||!owner){waiting=false;setControls();return}
  setStatus('Saving your result…');
  try{
   const {data,error}=await claimClient.rpc('orbit_finish_game',{p_run_id:session,p_score:final});
   if(member?.id!==owner)return;
   if(error){
-   setStatus('Score: '+final.toLocaleString()+'. Cosmos not awarded: '+error.message);
+   setStatus('Score: '+final.toLocaleString()+'. Zenith Points not awarded: '+error.message);
    setOverlay('Round over','Score: '+final.toLocaleString()+'. You can try a new round.');
    await loadSummary();return;
   }
@@ -438,9 +438,9 @@ async function endGame(reason){
   wallet.best={...wallet.best,[finishedGame]:Number(data.best||0)};
   updateWallet();
   const reward=Number(data.earned||0);
-  const summary=reward?'+'+reward+' Cosmos ✦':'0 Cosmos (score below the earning threshold)';
+  const summary=reward?'+'+reward+' Zenith Points ✦':'0 Zenith Points (score below the earning threshold)';
   setOverlay('Round complete',final.toLocaleString()+' points · '+summary);
-  setStatus('Round saved. '+summary+'. Earned today: '+wallet.today+' Cosmos.');
+  setStatus('Round saved. '+summary+'. Earned today: '+wallet.today+' Zenith Points.');
   window.OrbitLeaderboard?.refresh();
  }catch(e){
   if(member?.id===owner)setStatus('Could not save the round: '+(e?.message||'network error'));
@@ -481,7 +481,7 @@ function chooseGame(next){
  }
  updateWallet();setControls();
  setOverlay(RULES[game].name,'Select Start game when you’re ready.');
- setStatus('Cosmos is free to earn, with no daily or per-round earning cap.');
+ setStatus('Zenith Points are free to earn, with no daily or per-round earning cap.');
  draw();
  return true;
 }
