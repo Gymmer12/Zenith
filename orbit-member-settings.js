@@ -1,4 +1,4 @@
-/* ORBIT + member Settings — adapted from the profile/status controls in Alan's ORBIT.
+/* Zenith member Settings — adapted from the profile/status controls in Alan's ORBIT.
    Public: approved members' nickname, bio, status, avatar shade.
    Private: email, password and notification preferences (RLS enforced). */
 (function(){
@@ -69,7 +69,7 @@ function updateAccountPreview(){
  if(name)name.textContent=nickname;
  if(profile)profile.textContent=nickname;
  if(email)email.textContent=user.email||'Not available';
- if(role)role.textContent=user._orbitRole||'ORBIT + Member';
+ if(role)role.textContent=user._orbitRole||'Zenith Member';
  const status=$('settingsPreviewStatus');
  if(status){
   status.replaceChildren();
@@ -173,8 +173,8 @@ async function allowNotifications(){
  try{
   const result=await Notification.requestPermission();
   setFeedback('settingsNotificationsFeedback',result==='granted'?
-   'Browser notifications enabled while ORBIT + is open.':
-   'Notifications were not enabled. You can still use ORBIT + normally.',result!=='granted');
+   'Browser notifications enabled while Zenith is open.':
+   'Notifications were not enabled. You can still use Zenith normally.',result!=='granted');
  }catch(e){setFeedback('settingsNotificationsFeedback','Browser notification permission is unavailable.',true)}
 }
 async function savePassword(){
@@ -186,7 +186,7 @@ async function savePassword(){
  const {error}=await client.auth.updateUser({password:first});
  busy=false;$('settingsPasswordSave').disabled=false;
  $('settingsNewPassword').value='';$('settingsConfirmPassword').value='';
- setFeedback('settingsSecurityFeedback',error?error.message:'Your ORBIT + password was updated.',!!error);
+ setFeedback('settingsSecurityFeedback',error?error.message:'Your Zenith password was updated.',!!error);
 }
 function closeMember(){
  const modal=$('memberProfileModal');if(modal)modal.hidden=true;
@@ -232,7 +232,7 @@ async function pollNotifications(){
  const results=await Promise.all(queries);
  const others=results.some(r=>!r.error&&(r.data||[]).some(m=>m.sender_id!==user.id));
  if(others)try{
-  new Notification('ORBIT + — New message',{body:'You have new messages. Open ORBIT + to read them.',tag:'orbit-new-messages'});
+  new Notification('Zenith — New message',{body:'You have new messages. Open Zenith to read them.',tag:'orbit-new-messages'});
  }catch(e){console.warn('Notifications unavailable',e)}
 }
 function bindUI(){
@@ -261,7 +261,7 @@ async function init(db,member,options={}){
  onOpenStudio=typeof options.onOpenStudio==='function'?options.onOpenStudio:null;
  if(user?.id===member.id){updateSidebar();updateAccountPreview();return}
  user=member;
- user._orbitRole=options.role||'ORBIT + Member';
+ user._orbitRole=options.role||'Zenith Member';
  own=null; publicProfiles.clear();prefs={...PREFS};lastNotifiedAt=Date.now();
  await load();
 }
