@@ -528,6 +528,24 @@ function bind(){
   }
  }
 });
+ let gesture=null;
+ canvas?.addEventListener('pointerdown',e=>{
+  if(!playing||paused||!isVisible()||!['breakout','game2048'].includes(game))return;
+  gesture={x:e.clientX,y:e.clientY,id:e.pointerId,game};
+  try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+ });
+ canvas?.addEventListener('pointermove',e=>{
+  if(!playing||paused||!isVisible()||game!=='breakout'||!state)return;
+  if(e.pointerType!=='mouse'&&gesture?.id!==e.pointerId)return;
+  const r=canvas.getBoundingClientRect();if(r.width)EXTRAS.pointer(game,state,(e.clientX-r.left)*340/r.width,0,gameAPI());
+ });
+ canvas?.addEventListener('pointerup',e=>{
+  if(gesture?.id!==e.pointerId)return;const g=gesture;gesture=null;
+  if(g.game!=='game2048'||game!=='game2048'||!playing||paused)return;
+  const dx=e.clientX-g.x,dy=e.clientY-g.y;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
+  control(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'rotate'));
+ });
+ canvas?.addEventListener('pointercancel',()=>{gesture=null});
  document.addEventListener('keydown',handleKey);
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&!paused)pauseGame()});
  document.addEventListener('fullscreenchange',()=>{const btn=$('arcadeNativeFullscreen');if(btn)btn.textContent=document.fullscreenElement?'⛶ Exit browser fullscreen':'⛶ Full screen'});
