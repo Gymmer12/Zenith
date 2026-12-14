@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zenith">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>Zenith | Stay in the Loop</title>
+<title>Zenith | Built for Your Circle</title>
 <style>
 :root{color-scheme:dark;--blue:#06154c;--panel:#0a164a;--line:#2a4389;--bright:#8dafff;--text:#f4f7ff;--muted:#a6b9e9}
 *{box-sizing:border-box}body{margin:0;background:#050d2d;color:var(--text);font:14px "Segoe UI",Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}a{color:#a5bfff}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #8edaff;outline-offset:2px}
@@ -312,7 +312,7 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 <div id="authGate" role="region" aria-label="Zenith account sign-in">
   <section class="gate-card">
     <h1 class="gate-logo-lockup" aria-label="Zenith"><img class="gate-logo" src="assets/zenith-wordmark.svg" alt=""></h1>
-    <p class="gate-subtitle">STAY IN THE LOOP.</p>
+    <p class="gate-subtitle">BUILT FOR YOUR CIRCLE.</p>
     <div class="gate-switch" role="group" aria-label="Sign in or register">
       <button type="button" id="gateLoginTab" aria-pressed="true">Log in</button>
       <button type="button" id="gateSignupTab" aria-pressed="false">Sign up</button>
@@ -1209,7 +1209,7 @@ function activateView(viewId){
   $('dmDirectory').hidden=true;
   $('dmToggle').setAttribute('aria-expanded','false');
   $('pagetitle').textContent=viewId==='updates'?'↻ Update History':viewId==='home'?'⌂ Home':viewId==='settings'?'⚙ Settings':viewId==='games'?'✦ Games':viewId==='leaderboard'?'♛ Leaderboard':'✦ Zenith Studio';
-  $('topbarSubtitle').textContent='Stay in the Loop. Keep it simple.';
+  $('topbarSubtitle').textContent='Built for your circle.';
   $('topbarOnline').hidden=true;
   setSidebarOpen(false);
  }
