@@ -134,6 +134,92 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 @media(prefers-reduced-motion:reduce){#home .home-feature-card{transition:none}#home .home-feature-card:hover{transform:none}}
 
 </style>
+<style id="orbit-station-identity">
+/* Station identity: distinct orbital graphics and launch-deck layouts. */
+#appLayout{--station-a:#96d9ff;--station-b:#b8a1ff;--station-night:#080e24;--station-panel:#101a35;--station-line:#344b73}
+#appLayout[data-site-palette=custom]{--station-a:var(--oc-accent);--station-b:var(--oc-text);--station-night:var(--oc-background);--station-panel:var(--oc-surface);--station-line:var(--oc-border)}
+#appLayout .sidebar .navheading{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:.12em}
+#appLayout .navheading>span{font-size:9px;font-variant-numeric:tabular-nums;color:var(--station-a);opacity:.85;letter-spacing:.03em}
+#appLayout .navheading::after{content:"";height:1px;flex:1;background:currentColor;opacity:.22}
+#appLayout .orbit-nav-icon{width:21px;min-width:21px;height:21px;display:grid;place-items:center;color:var(--station-a)}
+.orbit-nav-icon svg{width:20px;height:20px;display:block}
+#appLayout:not([data-site-palette=custom]) .sidebar{background:radial-gradient(ellipse at 0 0,#25365d 0%,transparent 49%),linear-gradient(175deg,#111c38,#090f25 77%);border-right-color:#2b3958}
+#appLayout:not([data-site-palette=custom]) .navlink.active{background:linear-gradient(90deg,#243f65,#1b294a);border-color:#405b84;box-shadow:inset 3px 0 #96d9ff}
+#appLayout .navlink.active .orbit-nav-icon{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--station-a) 50%,transparent))}
+#appLayout .navlink{position:relative}
+#appLayout .topbar #pagetitle{letter-spacing:.01em}
+#home .orbit-home-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:12px;max-width:1060px;margin:0 auto;min-height:310px!important;padding:34px 28px 24px!important;text-align:left}
+#home .orbit-hero-copy{position:relative;z-index:1;min-width:0;text-align:left}
+#home .orbit-kicker{display:inline-flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.18em;font-weight:800;color:var(--station-a)}
+.orbit-kicker-dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+#home .orbit-hero-copy h1{font-size:clamp(45px,6.4vw,88px);line-height:.96;letter-spacing:-.075em;margin:19px 0 17px;color:#f3f7ff;font-weight:850}
+#home .orbit-hero-copy h1 span{color:var(--station-a)}
+#home .orbit-hero-copy .home-slogan{margin:0!important;text-align:left;font-size:10px;letter-spacing:.19em}
+#home .orbit-hero-copy #homeGreeting{max-width:100%;margin:12px 0 0!important;text-align:left;font-size:15px;color:#f3f7ff}
+#home .orbit-hero-caption{margin-top:7px;color:#d5e1fa;font-size:12px}
+#home .orbit-hero-visual{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:1/1;width:100%;max-width:340px;justify-self:center;overflow:visible}
+#home .orbit-hero-visual:before{content:"";position:absolute;inset:17%;background:radial-gradient(circle,color-mix(in srgb,var(--station-a) 24%,transparent),transparent 70%);border-radius:50%;z-index:-1}
+.orbit-hero-ring{position:absolute;inset:8%;border:1px solid color-mix(in srgb,var(--station-a) 55%,transparent);border-radius:50%;pointer-events:none}
+.orbit-ring-one{transform:rotate(-29deg) scaleY(.62);border-width:1.5px}
+.orbit-ring-one:after,.orbit-ring-two:after{content:"";position:absolute;border-radius:50%;width:9px;height:9px;background:var(--station-a);box-shadow:0 0 13px var(--station-a)}
+.orbit-ring-one:after{right:8%;top:14%}
+.orbit-ring-two{inset:2%;transform:rotate(38deg) scaleY(.68);border-style:dashed;border-color:color-mix(in srgb,var(--station-b) 58%,transparent)}
+.orbit-ring-two:after{left:3%;bottom:27%;background:var(--station-b);width:6px;height:6px;box-shadow:0 0 12px var(--station-b)}
+.orbit-ring-three{inset:16%;border-color:color-mix(in srgb,var(--station-a) 24%,transparent)}
+.orbit-hero-cross{position:absolute;width:16px;height:16px;border-top:1px solid var(--station-a);border-left:1px solid var(--station-a);opacity:.65}
+.cross-one{top:6%;left:7%}.cross-two{bottom:6%;right:7%;transform:rotate(180deg)}
+#home .orbit-hero-visual .home-brandmark{width:56%;max-width:185px;margin:0;transform:translateX(-9%);z-index:1}
+#home .orbit-hero-visual .home-brand-plus{right:-22%;font-size:clamp(28px,5vw,65px);bottom:4%}
+.orbit-visual-label{position:absolute;bottom:0;left:7%;font:10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;color:var(--station-a)}
+#home .home-studio-content{max-width:1060px;padding:0 28px 36px}
+#home .home-personalize-row{justify-content:space-between}
+#home .home-announcements{border-radius:5px 18px 18px 18px;border-left:3px solid var(--station-a)}
+#home .home-quick-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 0 12px;letter-spacing:.11em;font-size:11px;color:var(--station-a)}
+.orbit-heading-sub{font-size:11px;font-weight:500;letter-spacing:0;color:#cfdbf4}
+#home .home-feature-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#home .home-feature-card{--tile-accent:var(--station-a);position:relative;isolation:isolate;overflow:hidden;grid-column:span 2;min-height:147px;justify-content:flex-start;gap:5px;padding:15px;border-radius:5px 20px 5px 20px;border:1px solid color-mix(in srgb,var(--tile-accent) 44%,var(--station-line));box-shadow:0 8px 20px #0003}
+#appLayout:not([data-site-palette=custom]) #home .home-feature-card{background:linear-gradient(145deg,color-mix(in srgb,var(--tile-accent) 15%,#101a35),#0d162f 82%)}
+#home #homeChatLink{grid-column:span 4;min-height:174px}
+#home #homeAnnouncementsLink{--tile-accent:var(--station-b)}
+#home #homeDMsLink{--tile-accent:var(--station-b)}
+#home #homeGamesLink{--tile-accent:#e8c4ff}
+#appLayout[data-site-palette=custom] #home .home-feature-card{--tile-accent:var(--oc-accent)}
+#home .home-feature-card:before{content:"";position:absolute;z-index:-1;right:-35px;bottom:-67px;width:170px;height:170px;border:1px solid var(--tile-accent);border-radius:50%;opacity:.22;box-shadow:0 0 0 14px color-mix(in srgb,var(--tile-accent) 11%,transparent),0 0 0 28px color-mix(in srgb,var(--tile-accent) 7%,transparent);pointer-events:none}
+#home .home-feature-card:after{content:"↗";position:absolute;right:13px;top:12px;font-size:17px;color:var(--tile-accent)}
+#home .home-feature-card .orbit-card-index{font:10px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.07em;color:var(--tile-accent);padding-right:18px}
+#home .home-feature-card .feature-icon{display:grid;place-items:center;width:36px;height:36px;margin:9px 0 auto;color:var(--tile-accent)}
+#home .feature-icon svg{width:31px;height:31px}
+#home .home-feature-card b{font-size:15px;font-weight:750;line-height:1.2}
+#home .home-feature-card small{font-size:11px;line-height:1.35}
+#home #homeChatLink b{font-size:19px}
+#updates .orbit-history{position:relative}
+#updates .orbit-history article{border-left:2px solid var(--station-a);border-radius:3px 14px 14px 3px}
+#updates .orbit-history article strong{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+#text .dm-main-directory .dm-member-row{border-radius:4px 14px 4px 14px}
+#text .dm-main-directory h3{display:flex;align-items:center;gap:9px}
+#text .dm-main-directory h3::after{content:"";height:1px;flex:1;background:var(--station-line)}
+#text .chat-composer .composer-shell{border-radius:5px 18px 5px 18px}
+.gate-card{border-radius:6px 24px 6px 24px!important}
+@media(max-width:650px){
+ #home .orbit-home-hero{grid-template-columns:minmax(0,1fr) minmax(0,.73fr);min-height:0!important;padding:26px 16px 20px!important;gap:7px}
+ #home .orbit-hero-copy h1{font-size:clamp(39px,10vw,64px);margin:12px 0}
+ #home .orbit-kicker{font-size:8px;letter-spacing:.1em}
+ #home .orbit-hero-copy #homeGreeting{font-size:12px}
+ #home .orbit-hero-caption{font-size:10px}
+ #home .orbit-visual-label{font-size:7px;letter-spacing:.04em}
+ #home .orbit-hero-copy .home-slogan{font-size:8px;letter-spacing:.12em}
+ #home .home-studio-content{padding:0 14px 28px}
+ #home .home-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #home .home-feature-card{grid-column:span 1;min-height:136px;padding:12px}
+ #home #homeChatLink{grid-column:span 2;min-height:130px}
+ #home .home-feature-card b{font-size:14px}
+ #home #homeChatLink b{font-size:17px}
+ #home .home-quick-heading{font-size:10px}
+}
+@media(max-width:360px){#home .orbit-hero-copy h1{font-size:34px}#home .home-feature-card{padding:10px}#home .orbit-card-index{font-size:9px}}
+@media(prefers-reduced-motion:reduce){#appLayout .navlink,#home .home-feature-card{transition:none}}
+
+</style>
 </head>
 <body>
 <div id="authGate" role="region" aria-label="ORBIT + account sign-in">
@@ -237,28 +323,29 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 <aside class="sidebar" id="sidebar">
 <div class="identity"><button class="brand-home-button" type="button" id="orbitLogoHome" title="Go to Home and refresh ORBIT +" aria-label="Return to Home and refresh ORBIT +"><span class="brand original-mark"><img src="assets/orbit-logo-wide.png" alt="Orbit +" /><span class="plus-mark" aria-hidden="true">+</span></span></button></div>
 <nav class="sidenav" aria-label="Navigation">
-<div class="navheading">ORBIT +</div>
-<button class="navlink" type="button" id="homeNav"><span class="glyph">⌂</span> Home</button>
-<div class="navheading">MESSAGING</div>
-<button class="navlink active" data-social="general" type="button"><span class="glyph">#</span> Chat</button>
-<button class="navlink" data-social="announcements" type="button"><span class="glyph">📣</span> Announcements</button>
-<button class="navlink" id="dmToggle" data-social="dm" aria-expanded="false" aria-controls="dmDirectory" type="button"><span class="glyph">✉</span> Direct Messages <span class="chevron">▾</span></button>
+<div class="navheading"><span aria-hidden="true">01</span> BASE</div>
+<button class="navlink" type="button" id="homeNav"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="6" transform="rotate(-35 12 12)"/><circle cx="20" cy="7" r="1.3" fill="currentColor" stroke="none"/></svg></span> Home</button>
+<div class="navheading"><span aria-hidden="true">02</span> COMMUNICATIONS</div>
+<button class="navlink active" data-social="general" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span> Chat</button>
+<button class="navlink" data-social="announcements" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-5v14L3 14zM7 16l2 5h3l-2-4M19 9l3-2m-3 5h3m-3 3 3 2"/></svg></span> Announcements</button>
+<button class="navlink" id="dmToggle" data-social="dm" aria-expanded="false" aria-controls="dmDirectory" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span> Direct Messages <span class="chevron">▾</span></button>
 <div class="sidebar-dm-list" id="dmDirectory" hidden><div class="sidebar-dm-list-head">Approved members</div><div id="peopleList" role="list"></div></div>
-<button class="navlink" id="updatesNav" type="button"><span class="glyph">↻</span> Update History</button><div class="navheading">ARCADE</div>
-<button class="navlink" id="gamesNav" type="button"><span class="glyph">✦</span> Games <span class="arcade-nav-label">16</span></button>
-<button class="navlink" id="leaderboardNav" type="button"><span class="glyph">♛</span> Leaderboard</button>
+<button class="navlink" id="updatesNav" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2M3 12h3M18 12h3"/></svg></span> Update History</button><div class="navheading"><span aria-hidden="true">03</span> ARCADE</div>
+<button class="navlink" id="gamesNav" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h8c3 0 4 2 5 6l1 3c.5 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.5 1-4-2l1-3c1-4 2-6 5-6Z"/><path d="M6 10v5m-2.5-2.5h5m8-1h.1m2 3h.1"/></svg></span> Games <span class="arcade-nav-label">16</span></button>
+<button class="navlink" id="leaderboardNav" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 14v5m-5 1h10"/></svg></span> Leaderboard</button>
 <div class="arcade-nav-balance" id="sidebarCosmos" title="Free game tokens">✦ <span id="sidebarCosmosCount">0</span> Cosmos</div>
-<div class="navheading">PERSONALIZE</div>
-<button class="navlink" id="studioNav" type="button"><span class="glyph">✦</span> Orbit Studio <span class="free-tag">FREE</span></button>
-<button class="navlink" id="settingsNav" type="button"><span class="glyph">⚙</span> Settings</button>
-<button class="navlink" id="adminButton" type="button"><span class="glyph">✓</span> Approvals</button>
+<div class="navheading"><span aria-hidden="true">04</span> CONTROL</div>
+<button class="navlink" id="studioNav" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/></svg></span> Orbit Studio <span class="free-tag">FREE</span></button>
+<button class="navlink" id="settingsNav" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#17243d"/><circle cx="16" cy="12" r="2" fill="#17243d"/><circle cx="10" cy="18" r="2" fill="#17243d"/></svg></span> Settings</button>
+<button class="navlink" id="adminButton" type="button"><span class="glyph orbit-nav-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m8 12 3 3 5-6"/></svg></span> Approvals</button>
 </nav>
 <div class="profile"><button type="button" class="avatar orbit-avatar" id="sidebarAvatar" aria-label="Customize your profile in Orbit Studio" title="Customize your profile">O+</button><button id="sidebarProfileButton" class="sidebar-profile-detail" type="button" title="Open your settings"><span class="name" id="profileName">ORBIT + Player</span><span class="status" id="sidebarStatus"><span class="settings-presence-dot online"></span> Online</span></button><button id="sidebarSignout" type="button" title="Sign out of ORBIT +">Sign out</button></div>
 </aside>
 <button type="button" id="sidebarBackdrop" class="mobile-sidebar-backdrop" aria-label="Close navigation menu" hidden></button>
 <div class="content" id="content"><div class="stars"></div>
 <header class="topbar"><div class="row topbar-current"><button class="mobilemenu" id="menu" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><strong id="pagetitle"># Chat</strong><span class="hint" id="topbarSubtitle">Talk with approved members</span></div><span class="topbar-online" id="topbarOnline" hidden>● <span id="memberCount">0 online</span></span></header>
-<section class="view" id="updates"><div class="orbit-history"><h2>Update History</h2><p>Release notes and recorded development changes (UTC dates).</p><article><strong>2026-11-28 (ET)</strong>
+<section class="view" id="updates"><div class="orbit-history"><h2>Update History</h2><p>Release notes and recorded development changes (UTC dates).</p><article><strong>2026-12-14 (ET)</strong>
+Station identity redesign: introduced orbital navigation icons, numbered communication and control sections, a new split home hero, an asymmetric launch deck, angular signature panels, and consistent responsive styling. Existing member preferences, features and database logic preserved.</article><article><strong>2026-11-28 (ET)</strong>
 Visual refresh: refined navigation, readable chat, cleaner DM directory, improved announcements and update cards, consistent page corners, mobile spacing and login/approval presentation. Existing features and custom themes retained.</article><article><strong>2026-11-28 (ET)</strong>
 Added administrator approval notifications for pending applications, unread verification messages and unreviewed member reports, with a report review panel.</article><article><strong>2026-11-28 (ET)</strong>
 Added private direct-message read receipts (Sent and Read), refreshed automatically using account-synced conversation read status.</article><article><strong>2026-11-28 (ET)</strong>
@@ -372,14 +459,11 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
   <span class="home-motion-orbit home-motion-orbit-two"><span class="home-motion-planet home-motion-planet-two"></span></span>
   <span class="home-motion-comet"></span>
  </div>
- <div class="orbit-home-hero">
-  <div class="home-brandmark">
-   <img src="assets/orbit-logo.png" alt="Orbit + logo" class="home-studio-logo">
+ <div class="orbit-home-hero"><div class="orbit-hero-copy"><span class="orbit-kicker"><span class="orbit-kicker-dot" aria-hidden="true"></span> YOUR PRIVATE NETWORK</span><h1>Find your<br><span>orbit.</span></h1><div class="home-slogan">STAY IN THE LOOP.</div><p id="homeGreeting">Welcome to your circle.</p><div class="orbit-hero-caption">More connections. Less distractions.</div></div><div class="orbit-hero-visual" aria-hidden="true"><span class="orbit-hero-ring orbit-ring-one"></span><span class="orbit-hero-ring orbit-ring-two"></span><span class="orbit-hero-ring orbit-ring-three"></span><span class="orbit-hero-cross cross-one"></span><span class="orbit-hero-cross cross-two"></span><div class="home-brandmark">
+   <img src="assets/orbit-logo.png" alt="" class="home-studio-logo">
    <span class="home-brand-plus" aria-hidden="true">+</span>
   </div>
-  <div class="home-slogan">STAY IN THE LOOP.</div>
-  <p id="homeGreeting">Welcome to your circle.</p>
- </div>
+  <span class="orbit-visual-label">O+ / STATION 01</span></div></div>
  <div class="home-studio-content">
   <div class="home-personalize-row"><span>Make your corner of the cosmos your own.</span><button type="button" id="homeCustomizeButton"><span aria-hidden="true">✦</span> Customize Home</button></div>
   <section class="home-featured home-announcements" aria-labelledby="homeAnnouncementHeading">
@@ -394,14 +478,14 @@ Keep chat panel at full viewport height and correctly hide announcement editor</
       <p class="home-announcement-empty">Loading announcements…</p>
     </div>
   </section>
-  <h3 class="home-quick-heading">Quick links</h3>
+  <h3 class="home-quick-heading"><span>02 / LAUNCH DECK</span><span class="orbit-heading-sub">Choose your destination</span></h3>
   <div class="home-feature-grid">
-   <button type="button" id="homeChatLink" class="home-feature-card"><span class="feature-icon">#</span><b>Chat</b><small>Talk with everyone</small></button>
-   <button type="button" id="homeAnnouncementsLink" class="home-feature-card"><span class="feature-icon">📣</span><b>Announcements</b><small>Updates from staff</small></button>
-   <button type="button" id="homeDMsLink" class="home-feature-card"><span class="feature-icon">✉</span><b>Direct Messages</b><small>One-on-one conversations</small></button>
-   <button type="button" id="homeStudioLink" class="home-feature-card"><span class="feature-icon">✦</span><b>Orbit Studio</b><small>All customization is free</small></button>
-   <button type="button" id="homeGamesLink" class="home-feature-card"><span class="feature-icon">🎮</span><b>Games</b><small>Play & earn Cosmos</small></button>
-   <button type="button" id="homeLeaderboardLink" class="home-feature-card"><span class="feature-icon">♛</span><b>Leaderboard</b><small>See the top scores</small></button>
+   <button type="button" id="homeChatLink" class="home-feature-card"><span class="orbit-card-index" aria-hidden="true">01 / COMMS</span><span class="feature-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><b>Chat</b><small>Talk with everyone</small></button>
+   <button type="button" id="homeAnnouncementsLink" class="home-feature-card"><span class="orbit-card-index" aria-hidden="true">02 / SIGNALS</span><span class="feature-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 13-5v14L3 14zM7 16l2 5h3l-2-4M19 9l3-2m-3 5h3m-3 3 3 2"/></svg></span><b>Announcements</b><small>Updates from staff</small></button>
+   <button type="button" id="homeDMsLink" class="home-feature-card"><span class="orbit-card-index" aria-hidden="true">03 / PRIVATE</span><span class="feature-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><b>Direct Messages</b><small>One-on-one conversations</small></button>
+   <button type="button" id="homeStudioLink" class="home-feature-card"><span class="orbit-card-index" aria-hidden="true">04 / STUDIO</span><span class="feature-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z"/></svg></span><b>Orbit Studio</b><small>All customization is free</small></button>
+   <button type="button" id="homeGamesLink" class="home-feature-card"><span class="orbit-card-index" aria-hidden="true">05 / ARCADE</span><span class="feature-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h8c3 0 4 2 5 6l1 3c.5 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.5 1-4-2l1-3c1-4 2-6 5-6Z"/><path d="M6 10v5m-2.5-2.5h5m8-1h.1m2 3h.1"/></svg></span><b>Games</b><small>Play & earn Cosmos</small></button>
+   <button type="button" id="homeLeaderboardLink" class="home-feature-card"><span class="orbit-card-index" aria-hidden="true">06 / RANKINGS</span><span class="feature-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 14v5m-5 1h10"/></svg></span><b>Leaderboard</b><small>See the top scores</small></button>
   </div>
   <p class="home-tail">MORE CONNECTIONS <span>·</span> LESS DISTRACTIONS <span>·</span> ONE ORBIT +</p>
  </div>
