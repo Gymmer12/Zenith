@@ -220,7 +220,7 @@ function avatarSymbol(style){return CATALOG.avatar_style.find(x=>x.id===style)?.
 function setTheme(){
  const container=$('appLayout');if(!container||!me)return;
  container.dataset.homeTheme=get(me.id).home_theme;
- const greeting=$('homeGreeting');if(greeting)greeting.textContent='Welcome back, '+currentNick+'. Your Orbit is ready.';
+ const greeting=$('homeGreeting');if(greeting)greeting.textContent='Welcome back, '+currentNick+'.';
 }
 function decorateAvatar(element,id,nick){
  if(!element)return;
