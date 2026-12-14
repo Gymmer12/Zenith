@@ -4,7 +4,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const GAMES=[
- ['cosmos','✦ Total Cosmos'],['tetris','Tetris'],['snake','Snake'],['flappy','Flappy Bird'],
+ ['cosmos','✦ Total Zenith Points'],['tetris','Tetris'],['snake','Snake'],['flappy','Flappy Bird'],
  ['game2048','2048'],['blockblast','Block Blast'],['breakout','Block Breaker'],
  ['dino','Dino Run'],['fruitninja','Fruit Ninja'],['geodash','Geometry Run'],
  ['girder','Girder Gorilla'],['minesweeper','Minesweeper'],['pacman','Maze Chase'],
@@ -41,7 +41,7 @@ function render(rows,game){
   const av=createAvatar(item.user_id,item.nickname);
   const name=document.createElement('strong');name.textContent=item.nickname||'Member';
   window.OrbitStudio?.decorateName(name,item.user_id);
-  const val=document.createElement('small');val.textContent=Number(item.score||0).toLocaleString()+(game==='cosmos'?' Cosmos':' pts');
+  const val=document.createElement('small');val.textContent=Number(item.score||0).toLocaleString()+(game==='cosmos'?' ZP':' pts');
   member.append(medal,av,name,val);podium.append(member);
  });
  if(!rows.length){resetRows('No opted-in scores yet. Open Settings → About Me to choose whether your scores appear.');return}
@@ -83,7 +83,7 @@ async function load(force=false){
  $('leaderboardRefresh').disabled=false;
  if(error){resetRows('Could not load scores.');$('leaderboardStatus').textContent='Leaderboard unavailable: '+error.message;return}
  loadedGame=game;loadedAt=Date.now();
- $('leaderboardScoreLabel').textContent=game==='cosmos'?'COSMOS':'BEST SCORE';
+ $('leaderboardScoreLabel').textContent=game==='cosmos'?'ZENITH POINTS':'BEST SCORE';
  await window.OrbitStudio?.loadAll();
  if(seq!==requestSeq)return;
  render(Array.isArray(data)?data:[],game);
