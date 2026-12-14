@@ -1,4 +1,4 @@
-/* ORBIT + — personal homepage scenes and accessible animation controls.
+/* Zenith — personal homepage scenes and accessible animation controls.
  * Uses the existing owner-only RLS of public.orbit_appearance.
  * Only shipped image files and CSS gradients are allowed as backgrounds. */
 (function(){
@@ -114,7 +114,7 @@
     await window.OrbitStudio?.loadAll(true);
     showStatus('Original Orbit artwork, colors, and movement restored.');
    }else{
-    showStatus('Saved! Your home design will follow your ORBIT + account on other devices.');
+    showStatus('Saved! Your home design will follow your Zenith account on other devices.');
    }
   }catch(e){
    if(user?.id===id)showStatus('Home settings were not saved: '+(e?.message||'Try again.'),true);
