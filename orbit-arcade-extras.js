@@ -6,9 +6,9 @@
 'use strict';
 const W=340,H=480,rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const RULES={
- game2048:{name:'2048',instructions:'Use arrows or WASD to slide matching number tiles together. Reach 2048!',conversion:'1% of merge points: 1,000 points = 10 Zenith Points.'},
+ game2048:{name:'2048',instructions:'Swipe on the board or use arrows/WASD. Merge matching tiles and reach 2048!',conversion:'1% of merge points: 1,000 points = 10 Zenith Points.'},
  blockblast:{name:'Block Blast',instructions:'Move the purple shape with arrow keys. Press Space to place it. Clear complete rows and columns.',conversion:'5% of score: 200 points = 10 Zenith Points.'},
- breakout:{name:'Block Breaker',instructions:'Use Left/Right to steer the paddle. Keep the ball bouncing and clear all the bricks.',conversion:'10% of score: 100 points = 10 Zenith Points.'},
+ breakout:{name:'Block Breaker',instructions:'Drag or move your pointer to steer the paddle, or use Left/Right. Clear increasingly difficult waves of bricks.',conversion:'10% of score: 100 points = 10 Zenith Points.'},
  dino:{name:'Dino Run',instructions:'Press Up, Space or the center arrow to jump over obstacles.',conversion:'5% of distance points: 200 points = 10 Zenith Points.'},
  fruitninja:{name:'Fruit Ninja',instructions:'Tap flying fruit to slice it, or aim with arrows and press Space. Avoid missing eight fruit.',conversion:'25% of fruit points: 40 points = 10 Zenith Points.'},
  geodash:{name:'Geometry Run',instructions:'Jump over geometric spikes using Up, Space or the center arrow.',conversion:'5% of distance points: 200 points = 10 Zenith Points.'},
@@ -82,27 +82,29 @@ function drawBlast(s,c){
  for(const [dx,dy] of s.piece){const x=s.x+dx,y=s.y+dy;if(x<8&&y<8)rect(c,22+x*38,88+y*38,34,34,s.board[y][x]?'#f69ea7':'#b4a1ff')}
  txt(c,'Space to place the highlighted shape',170,430,12,'#c9dcfc');
 }
-function initBreakout(){return{ball:{x:170,y:343,vx:120,vy:-173},paddle:140,lives:3,bricks:Array.from({length:5},()=>Array(7).fill(1))}}
+function breakoutWave(level){return Array.from({length:5},(_,y)=>Array.from({length:7},(_,x)=>level===1?1:((x+y+level)%4===0?2:1)))}
+function initBreakout(){return{ball:{x:170,y:343,vx:110,vy:-205},paddle:134,lives:3,level:1,bricks:breakoutWave(1),particles:[],trail:[]}}
+function breakoutServe(s){s.ball={x:s.paddle+36,y:343,vx:105*(Math.random()<.5?-1:1),vy:-Math.min(330,205+s.level*13)};s.trail=[]}
 function stepBreakout(s,dt,api){
- const b=s.ball;b.x+=b.vx*dt;b.y+=b.vy*dt;
- if(b.x<8||b.x>332){b.vx*=-1;b.x=clamp(b.x,8,332)}
- if(b.y<53){b.vy=Math.abs(b.vy);b.y=53}
- if(b.vy>0&&b.y>423&&b.y<444&&b.x>s.paddle-6&&b.x<s.paddle+78){b.vy=-Math.abs(b.vy);b.vx=(b.x-s.paddle-36)*3.5}
- if(b.y>475){s.lives--;if(s.lives<1){api.end('No balls left');return}s.ball={x:s.paddle+35,y:343,vx:115,vy:-170}}
- for(let y=0;y<5;y++)for(let x=0;x<7;x++){
-  if(!s.bricks[y][x])continue;
-  const bx=11+x*46,by=75+y*26;
-  if(b.x>bx&&b.x<bx+43&&b.y>by&&b.y<by+22){
-   s.bricks[y][x]=0;b.vy*=-1;api.add(10);
-   if(s.bricks.every(row=>row.every(v=>!v)))api.end('All blocks cleared!');
-   return;
-  }
- }
+ const b=s.ball,r=6;const steps=Math.max(1,Math.ceil(dt/.008));const h=dt/steps;
+ for(let i=0;i<steps;i++){const oldX=b.x,oldY=b.y;b.x+=b.vx*h;b.y+=b.vy*h;
+ if(b.x<r||b.x>340-r){b.x=clamp(b.x,r,340-r);b.vx*=-1}
+ if(b.y<52+r){b.y=52+r;b.vy=Math.abs(b.vy)}
+ if(b.vy>0&&oldY+r<=432&&b.y+r>=432&&b.x>s.paddle-r&&b.x<s.paddle+72+r){const angle=clamp((b.x-s.paddle-36)/36,-1,1)*1.05,speed=Math.min(430,Math.max(220,Math.hypot(b.vx,b.vy)*1.035));b.y=432-r;b.vx=Math.sin(angle)*speed;b.vy=-Math.cos(angle)*speed}
+ if(b.y>487){if(--s.lives<=0){api.end('No balls left');return}breakoutServe(s);return}
+ let hit=false;for(let y=0;y<5&&!hit;y++)for(let x=0;x<7&&!hit;x++){if(!s.bricks[y][x])continue;const bx=11+x*46,by=75+y*26;if(b.x+r<bx||b.x-r>bx+43||b.y+r<by||b.y-r>by+22)continue;
+ if(oldY+r<=by||oldY-r>=by+22){b.vy*=-1;b.y=oldY}else{b.vx*=-1;b.x=oldX}hit=true;s.bricks[y][x]--;if(!s.bricks[y][x])api.add(10);
+ for(let j=0;j<7;j++)s.particles.push({x:bx+21,y:by+11,vx:(Math.random()-.5)*155,vy:(Math.random()-.5)*155,life:.36,color:['#80d6e2','#8ebeff','#a39bfa','#d6a0f1','#f8c893'][y]});
+ if(s.bricks.every(row=>row.every(v=>!v))){s.level++;s.bricks=breakoutWave(s.level);breakoutServe(s);return}
+ }}
+ s.trail.push({x:b.x,y:b.y});if(s.trail.length>9)s.trail.shift();s.particles=s.particles.filter(p=>(p.life-=dt)>0);for(const p of s.particles){p.x+=p.vx*dt;p.y+=p.vy*dt}
 }
 function drawBreakout(s,c){
- bg(c,'Block Breaker');
- for(let y=0;y<5;y++)for(let x=0;x<7;x++)if(s.bricks[y][x])rect(c,11+x*46,75+y*26,43,22,['#80d6e2','#8ebeff','#a39bfa','#d6a0f1','#f8c893'][y]);
- rect(c,s.paddle,432,72,10,'#80d6f3');disc(c,s.ball.x,s.ball.y,7,'#ffe6a3');
+ bg(c,'Block Breaker');txt(c,'WAVE '+s.level,170,57,12,'#b4e7ff');
+ for(let y=0;y<5;y++)for(let x=0;x<7;x++)if(s.bricks[y][x]){const bx=11+x*46,by=75+y*26,color=['#80d6e2','#8ebeff','#a39bfa','#d6a0f1','#f8c893'][y];rect(c,bx,by,43,22,color);rect(c,bx+2,by+2,39,3,'#ffffff70');if(s.bricks[y][x]>1)rect(c,bx+3,by+15,37,4,'#263753')}
+ s.trail.forEach((p,i)=>{c.globalAlpha=(i+1)/s.trail.length*.25;disc(c,p.x,p.y,5,'#ffe6a3')});c.globalAlpha=1;
+ for(const p of s.particles){c.globalAlpha=p.life/.36;rect(c,p.x,p.y,3,3,p.color)}c.globalAlpha=1;
+ rect(c,s.paddle,432,72,10,'#80d6f3');rect(c,s.paddle+3,433,66,3,'#e7f9ff');disc(c,s.ball.x,s.ball.y,6,'#ffe6a3');
  txt(c,'Balls left: '+s.lives,170,467,13,'#c0d4f8');
 }
 function initRun(){return{y:0,vy:0,t:0,next:1.6,obstacles:[],points:0}}
@@ -362,7 +364,8 @@ function key(game,s,key,api){
  return false;
 }
 function pointer(game,s,x,y,api){
- if(game==='fruitninja')sliceFruit(s,x,y,api);
+ if(game==='breakout')s.paddle=clamp(x-36,0,268);
+ else if(game==='fruitninja')sliceFruit(s,x,y,api);
  else if(game==='minesweeper'){const a=Math.floor((x-13)/35),b=Math.floor((y-78)/35);if(a>=0&&a<9&&b>=0&&b<9){s.x=a;s.y=b;mineReveal(s,a,b,api)}}
  else if(game==='sudoku'){const a=Math.floor((x-21)/33),b=Math.floor((y-87)/33);if(a>=0&&a<9&&b>=0&&b<9){s.x=a;s.y=b}}
  else if(game==='blockblast'){
