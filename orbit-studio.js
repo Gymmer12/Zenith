@@ -1,4 +1,4 @@
-/* Orbit Studio — free profile personalization for approved ORBIT + members.
+/* Zenith Studio — free profile personalization for approved Zenith members.
    All profile photos use short-lived signed URLs from a private storage bucket. */
 (function(){
 'use strict';
@@ -186,7 +186,7 @@ async function saveSitePalette(){
   appearance.set(me.id,{...get(me.id),site_palette:data.site_palette||{}});
   savedPalette=clonePalette(value);
   draftPalette=clonePalette(value);
-  if(message)message.textContent=value?'Saved! Your colors will be restored when you return.':'Original ORBIT + colors restored.';
+  if(message)message.textContent=value?'Saved! Your colors will be restored when you return.':'Original Zenith colors restored.';
  }catch(e){
   if(message)message.textContent='Unable to save your palette: '+e.message;
  }
@@ -210,7 +210,7 @@ function bindPaletteUI(){
  renderPaletteState();
 }
 
-let client=null,me=null,currentNick='ORBIT + Member',appearance=new Map(),signed=new Map(),loadedAt=0,busy=null,onUpdate=null,ready=false,initializing=null;
+let client=null,me=null,currentNick='Zenith Member',appearance=new Map(),signed=new Map(),loadedAt=0,busy=null,onUpdate=null,ready=false,initializing=null;
 const allowed=(type,id)=>CATALOG[type].some(x=>x.id===id);
 function status(text,isError=false){
  const el=$('studioStatus');if(!el)return;el.textContent=text;el.dataset.error=isError?'true':'false';
@@ -297,7 +297,7 @@ async function loadAll(force=false){
   loadedAt=Date.now();
   updatePreview();
  })().catch(e=>{
-  console.warn('Orbit Studio appearance load:',e.message);
+  console.warn('Zenith Studio appearance load:',e.message);
   if($('studio').classList.contains('active'))status('Could not load appearance: '+e.message,true);
  }).finally(()=>busy=null);
  return busy;
@@ -381,7 +381,7 @@ async function upload(file){
   signed.delete(me.id);
   await loadAll(true);
   await notify();
-  status('Profile photo saved. Only approved ORBIT + members can view it.');
+  status('Profile photo saved. Only approved Zenith members can view it.');
  }catch(e){status('Photo upload failed: '+e.message,true)}
  finally{$('studioUploadFile').value=''}
 }
@@ -406,7 +406,7 @@ async function init(db,user){
  bindUI();
  client=db;
  if(me?.id===user.id){updatePreview();return}
- me=user;loadedAt=0;appearance.clear();signed.clear();savedPalette=null;draftPalette=null;applySitePalette(null);currentNick=user.user_metadata?.nickname||'ORBIT + Member';
+ me=user;loadedAt=0;appearance.clear();signed.clear();savedPalette=null;draftPalette=null;applySitePalette(null);currentNick=user.user_metadata?.nickname||'Zenith Member';
  const {data,error}=await client.from('orbit_appearance').select('user_id').eq('user_id',user.id).maybeSingle();
  if(error){status('Could not check appearance settings: '+error.message,true);return}
  if(!data){
@@ -416,6 +416,6 @@ async function init(db,user){
  await loadAll(true);
 }
 function setNickname(nick){if(typeof nick==='string'&&nick.trim()){currentNick=nick.trim();const sidebarName=$('profileName');if(sidebarName)sidebarName.textContent=currentNick;updatePreview()}}
-function clear(){client=null;me=null;appearance.clear();signed.clear();loadedAt=0;currentNick='ORBIT + Member';savedPalette=null;draftPalette=null;applySitePalette(null);renderPaletteState()}
+function clear(){client=null;me=null;appearance.clear();signed.clear();loadedAt=0;currentNick='Zenith Member';savedPalette=null;draftPalette=null;applySitePalette(null);renderPaletteState()}
 window.OrbitStudio={init,loadAll,get,decorateAvatar,decorateName,updatePreview,setNickname,clear,setOnUpdate(fn){onUpdate=typeof fn==='function'?fn:null},renderAllOptions};
 })();
