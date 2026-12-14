@@ -176,10 +176,12 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
 #home .home-announcements{border-radius:5px 18px 18px 18px;border-left:3px solid var(--station-a)}
 #home .home-quick-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 0 12px;letter-spacing:.11em;font-size:11px;color:var(--station-a)}
 .orbit-heading-sub{font-size:11px;font-weight:500;letter-spacing:0;color:#cfdbf4}
-#home .home-feature-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-#home .home-feature-card{--tile-accent:var(--station-a);position:relative;isolation:isolate;overflow:hidden;grid-column:span 2;min-height:147px;justify-content:flex-start;gap:5px;padding:15px;border-radius:5px 20px 5px 20px;border:1px solid color-mix(in srgb,var(--tile-accent) 44%,var(--station-line));box-shadow:0 8px 20px #0003}
+#home .home-feature-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+#home .home-feature-card{--tile-accent:var(--station-a);position:relative;isolation:isolate;overflow:hidden;grid-column:span 3;min-height:147px;justify-content:flex-start;gap:5px;padding:15px;border-radius:5px 20px 5px 20px;border:1px solid color-mix(in srgb,var(--tile-accent) 44%,var(--station-line));box-shadow:0 8px 20px #0003}
 #appLayout:not([data-site-palette=custom]) #home .home-feature-card{background:linear-gradient(145deg,color-mix(in srgb,var(--tile-accent) 15%,#101a35),#0d162f 82%)}
-#home #homeChatLink{grid-column:span 4;min-height:174px}
+#home #homeChatLink{grid-column:span 8;min-height:174px}
+#home #homeAnnouncementsLink{grid-column:span 4}
+@media(min-width:651px) and (max-width:1050px){#home .home-feature-card{grid-column:span 6}#home #homeChatLink{grid-column:span 7}#home #homeAnnouncementsLink{grid-column:span 5}}
 #home #homeAnnouncementsLink{--tile-accent:var(--station-b)}
 #home #homeDMsLink{--tile-accent:var(--station-b)}
 #home #homeGamesLink{--tile-accent:#e8c4ff}
@@ -212,6 +214,7 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-seri
  #home .home-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  #home .home-feature-card{grid-column:span 1;min-height:136px;padding:12px}
  #home #homeChatLink{grid-column:span 2;min-height:130px}
+ #home #homeAnnouncementsLink{grid-column:span 1}
  #home .home-feature-card b{font-size:14px}
  #home #homeChatLink b{font-size:17px}
  #home .home-quick-heading{font-size:10px}
